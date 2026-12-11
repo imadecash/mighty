@@ -1,0 +1,8 @@
+# Kredensial FTP (jangan pernah di-commit)
+.env.ftp
+# Keluaran alat pemeriksa desain & screenshot
+.taste-skill/
+node_modules/
+*.log
+# Pengaturan lokal Claude Code
+.claude/settings.local.json

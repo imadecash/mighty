@@ -1,0 +1,12 @@
+const s3 = await figma.getNodeByIdAsync('3:1213');
+const dia = s3.findOne(x => x.name === 'Diagram');
+const jalur = s3.findOne(x => x.name === 'Jalur');
+const cab = s3.findOne(x => x.name === 'Cabang');
+dia.resize(dia.width, jalur.height);
+jalur.layoutSizingHorizontal = 'HUG';
+cab.layoutSizingHorizontal = 'FILL';
+const k = cab.children, L = cab.width - 47;
+for (const i of [3, 4, 5]) k[i].resize(L, 2);
+k[6].x = 47 + L / 2 - 4;
+k[0].resize(48, 2);
+return { cabW: cab.width, diaH: dia.height };

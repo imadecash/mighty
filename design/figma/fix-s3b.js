@@ -1,0 +1,15 @@
+const s3 = await figma.getNodeByIdAsync('3:1213');
+const jalur = s3.findOne(x => x.name === 'Jalur');
+const lanes = jalur.children;
+const cab = s3.findOne(x => x.name === 'Cabang');
+cab.resize(cab.width, jalur.height);
+const top = jalur.absoluteTransform[1][2];
+const cy = lanes.map(l => l.absoluteTransform[1][2] - top + l.height / 2);
+const k = cab.children;
+k[0].y = cy[1] - 1;
+k[1].y = cy[0]; k[1].resize(2, cy[2] - cy[0]);
+k[2].y = cy[0]; k[2].resize(2, cy[1] - cy[0]);
+k[3].y = cy[0] - 1; k[4].y = cy[1] - 1; k[5].y = cy[2] - 1; k[6].y = cy[0] - 4;
+const s4 = await figma.getNodeByIdAsync('3:1262');
+const lead = s4.findAll(x => x.type === 'TEXT').find(t => t.characters.startsWith('Tanpa akun')); lead.resize(640, lead.height);
+return { cy, h: jalur.height, kids: k.length };

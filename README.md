@@ -1,0 +1,80 @@
+# Mighty: catat set gym, tahu beban sesi depan
+
+Aplikasi web PHP untuk tugas mata kuliah IPPL (semester 5).
+
+## Masalah
+
+Orang yang rutin latihan beban di gym (misalnya mahasiswa atau pekerja yang ngegym 2 sampai 4 kali seminggu) sering
+lupa beban dan repetisi sesi sebelumnya, lalu bingung kapan harus menaikkan beban. Akibatnya progres mandek,
+atau beban dinaikkan terlalu cepat sampai teknik rusak dan rawan cedera.
+
+**Yang ingin mereka lakukan dengan lebih mudah:** setelah selesai latihan, langsung tahu beban yang tepat untuk
+sesi berikutnya, termasuk piring mana yang harus dipasang di barbel.
+
+## Fitur utama
+
+**Hitung beban sesi berikutnya.** Pengguna memilih latihan, mencatat set hari ini (beban × repetisi), lalu menekan
+*Hitung beban berikutnya*. Aplikasi memakai aturan *double progression*:
+
+| Kondisi | Hasil |
+|---|---|
+| Semua set mencapai batas atas rentang repetisi | Beban naik 2,5 kg (tubuh atas) atau 5 kg (tubuh bawah), repetisi kembali ke batas bawah |
+| Belum semua set mencapai batas atas | Beban tetap, target tambah satu repetisi |
+| Dua sesi berturut-turut ada set di bawah batas bawah | Beban turun sekitar 10% (dibulatkan ke bawah ke kelipatan 2,5 kg) |
+
+Hasil ditampilkan bersama gambar barbel dan susunan piring per sisi (batang 20 kg), alasan, dan grafik riwayat.
+
+- **Tanpa login.** Fitur utama langsung bisa dicoba.
+- **Data contoh.** 5 latihan dengan 6 sesi riwayat sudah terisi dan menunjukkan ketiga aturan:
+  Bench Press naik, Squat tetap, Deadlift turun.
+- Catatan pengguna disimpan di `localStorage` browser masing-masing. Tombol *Atur ulang data contoh* mengembalikan
+  data awal.
+
+## Cara menjalankan
+
+Butuh PHP 8.1 atau lebih baru. Tidak perlu database atau Composer.
+
+```bash
+php -S 127.0.0.1:8000 -t htdocs
+```
+
+Lalu buka <http://127.0.0.1:8000>.
+
+### Tes
+
+```bash
+php tests/progresi_test.php      # logika perhitungan dan piring (tanpa browser)
+node tests/e2e.mjs               # interaksi di Chrome headless; server di atas harus berjalan (Node 22+, Chrome)
+```
+
+## Aplikasi online
+
+- Tautan: _(diisi setelah deploy ke InfinityFree)_
+
+## Struktur
+
+```
+htdocs/                 # isi folder ini yang diunggah ke hosting
+  index.php             # halaman: hero, alat, cara hitung, penutup
+  hitung.php            # endpoint JSON: validasi, hitung, kembalikan HTML alat
+  lib/progresi.php      # aturan double progression + susunan piring (logika inti)
+  lib/tampilan.php      # render HTML alat (dipakai index.php dan hitung.php)
+  data/contoh.php       # data contoh
+  assets/               # CSS, JS, efek latar grain-gradient
+tests/                  # tes logika (PHP) dan tes interaksi (Node + Chrome)
+design/figma/           # sumber desain Figma (dibuat lewat figma-cli)
+deploy/upload.sh        # unggah htdocs/ via FTP, kredensial dari .env.ftp (tidak di-commit)
+```
+
+Tanpa JavaScript, formulir tetap bekerja: data dikirim ke `index.php` dan dihitung di server memakai data contoh.
+
+## Deploy ke InfinityFree
+
+1. Buat file `.env.ftp` di folder proyek (sudah masuk `.gitignore`), isi `FTP_HOST`, `FTP_USER`, `FTP_PASS`
+   dari panel InfinityFree.
+2. Jalankan `bash deploy/upload.sh`.
+
+## Penggunaan LLM
+
+Proyek ini dikerjakan bersama Claude Code (Anthropic): desain UI di Figma, kode, dan tes.
+Salinan sesi chat: _(tautan diisi setelah sesi diekspor)_. Kata sandi dan token disamarkan dengan `[disembunyikan]`.
