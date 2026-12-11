@@ -49,7 +49,8 @@ node tests/e2e.mjs               # interaksi di Chrome headless; server di atas 
 
 ## Aplikasi online
 
-- Tautan: _(diisi setelah deploy ke InfinityFree)_
+- Repositori: <https://github.com/imadecash/mighty>
+- Tautan aplikasi: _(diisi setelah deploy ke InfinityFree)_
 
 ## Struktur
 

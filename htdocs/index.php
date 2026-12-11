@@ -3,7 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/lib/tampilan.php';
 
 // ponytail: tautan proyek diisi setelah repo GitHub dibuat; kosong = tautan disembunyikan.
-const REPO_URL = '';
+const REPO_URL = 'https://github.com/imadecash/mighty';
 const CHAT_URL = '';
 
 $contoh = require __DIR__ . '/data/contoh.php';
