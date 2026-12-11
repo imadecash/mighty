@@ -87,4 +87,4 @@ Tanpa JavaScript, formulir tetap bekerja: data dikirim ke `index.php` dan dihitu
 ## Penggunaan LLM
 
 Proyek ini dikerjakan bersama Claude Code (Anthropic): desain UI di Figma, kode, dan tes.
-Salinan sesi chat: _(tautan diisi setelah sesi diekspor)_. Kata sandi dan token disamarkan dengan `[disembunyikan]`.
+Salinan sesi chat: [chat/sesi-claude-code.md](https://github.com/imadecash/mighty/blob/main/chat/sesi-claude-code.md). Kata sandi dan token disamarkan dengan `[disembunyikan]`.
