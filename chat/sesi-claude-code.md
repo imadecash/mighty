@@ -1,1193 +1,6 @@
 # Salinan sesi chat — Mighty (Tugas IPPL)
 
-Alat: Claude Code (model Claude). Diekspor dari file sesi `.jsonl`. Kata sandi, token, dan nama pengguna FTP disamarkan dengan `[disembunyikan]`. Blok pemikiran internal dan gambar tidak disertakan; keluaran alat dipotong agar ringkas.
-
-## Pengguna
-
-Run `npx skills use "https://github.com/vercel-labs/agent-skills" --skill "web-design-guidelines"` and follow the generated skill instructions now. Read its complete output, redirecting it to a temporary file first if necessary. Resolve relative paths from the supporting-files directory it provides.
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd \"$TEMP\" && npx -y skills use \"https://github.com/vercel-labs/agent-skills\" --skill \"web-design-guidelines\" > skill_out.txt 2>&1; echo \"exit $?\"; wc -l skill_out.txt; cat skill_out.txt",
- "description": "Run skills CLI, save output to temp file",
- "timeout": 300000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-exit 0
-63 skill_out.txt
-You are being given a Skill to execute for the user's next request.
-
-Use the following SKILL.md as your instructions:
-
-<SKILL.md>
----
-name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
-metadata:
-  author: vercel
-  version: "1.1.0"
-  argument-hint: <file-or-pattern>
----
-
-# Web Interface Guidelines
-
-Review files for compliance with Web Interface Guidelines.
-
-## How It Works
-
-1. Read the bundled guidelines at [references/command.md](references/command.md)
-2. Read the specified files (or prompt user for files/pattern)
-3. Check against all rules in the guidelines
-4. Output findings in the terse `fil
-… [dipotong, 1717 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "d=\"C:/Users/DHIKSSS/AppData/Local/Temp/skills-use-CrzRJw/web-design-guidelines\"; ls -R \"$d\"; sha256sum \"$d/references/command.md\"; cat \"$d/references/command.md\"",
- "description": "List skill files, verify hash, read guidelines"
-}
-````
-
-**Alat: Glob**
-
-````json
-{
- "pattern": "**/*.{html,jsx,tsx,vue,svelte,css,blade.php,php}"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-C:/Users/DHIKSSS/AppData/Local/Temp/skills-use-CrzRJw/web-design-guidelines:
-SKILL.md
-references
-
-C:/Users/DHIKSSS/AppData/Local/Temp/skills-use-CrzRJw/web-design-guidelines/references:
-command.md
-d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234 *C:/Users/DHIKSSS/AppData/Local/Temp/skills-use-CrzRJw/web-design-guidelines/references/command.md
----
-description: Review UI code for Vercel Web Interface Guidelines compliance
-argument-hint: <file-or-pattern>
----
-
-# Web Interface Guidelines
-
-Review these files for compliance: $ARGUMENTS
-
-Read files, check against rules below. Output concise but comprehensive—sacrifice grammar for brevity. High signal-to-noise.
-
-## Rules
-
-### Accessibility
-
-- Icon-only buttons need `aria-label`
-- Form controls need `<label>` or `aria-label`
-- Inter
-… [dipotong, 7575 karakter lagi]
-````
-</details>
-
-<details><summary>Hasil alat</summary>
-
-````text
-No files found
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "ls -la \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\"",
- "description": "List project directory contents"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-total 0
-drwxr-xr-x 1 DHIKSSS 197121 0 Nov 16 19:18 .
-drwxr-xr-x 1 DHIKSSS 197121 0 Dec 11 21:31 ..
-````
-</details>
-
-## Claude
-
-I've loaded the `web-design-guidelines` skill. It's a reviewer: it checks UI code against Vercel's Web Interface Guidelines (accessibility, focus states, forms, animation, typography, performance, i18n and more) and reports findings in `file:line` format.
-
-- The rules file `references/command.md` matches the pinned SHA-256 (`d246b026…0234`).
-- I can't run a review yet because `D:\PERKULIAHAN\SEMESTER 5\IPPL\Tugas-UTS-UAS` is empty, so there are no UI files to check.
-
-Which files or folder should I review? You can give a path or pattern, such as `src/**/*.tsx`, or a folder somewhere else.
-
-## Pengguna
-
-saya ingin bertnya, sekarang kamu sudah ada berapa skills?
-
-## Claude
-
-Ada **18 skill** yang terdaftar di Skill tool:
-
-1. `dataviz` — grafik, chart, dashboard
-2. `artifact-design` — desain halaman Artifact
-3. `artifact-diagramming` — diagram SVG di Artifact
-4. `update-config` — atur `settings.json`, hooks, permissions
-5. `keybindings-help` — atur shortcut keyboard
-6. `code-review` — cari bug di diff/PR
-7. `simplify` — rapikan kode yang berubah
-8. `ship-local` (`/ship`) — commit, push, buka PR
-9. `steward` — pantau PR sampai merge/close
-10. `fewer-permission-prompts` — kurangi prompt izin
-11. `claude-approvals` — kebijakan Claude Approvals
-12. `loop` — jalankan perintah berulang
-13. `claude-api` — referensi Claude API / SDK
-14. `workflow-authoring` — tulis script Workflow
-15. `run` — jalankan dan cek aplikasi
-16. `plugin-authoring` — buat mod untuk Claude Code
-17. `init` — buat `CLAUDE.md`
-18. `security-review` — review keamanan perubahan
-
-`web-design-guidelines` tidak termasuk hitungan ini karena tidak terpasang permanen. Perintah `npx skills use` hanya mengunduhnya ke folder temp (`C:\Users\DHIKSSS\AppData\Local\Temp\skills-use-CrzRJw\`) lalu memuat isinya ke percakapan ini. Skill itu bisa dipakai sekarang, tapi hilang di sesi berikutnya.
-
-Supaya permanen, folder itu bisa disalin ke `C:\Users\DHIKSSS\.claude\skills\web-design-guidelines\`. Setelah itu jumlahnya jadi 19.
-
-## Pengguna
-
-buat itu menjadi permanen
-
-**Alat: Bash**
-
-````json
-{
- "command": "src=\"C:/Users/DHIKSSS/AppData/Local/Temp/skills-use-CrzRJw/web-design-guidelines\"; dst=\"C:/Users/DHIKSSS/.claude/skills/web-design-guidelines\"; ls \"$dst\" 2>&1; mkdir -p \"$(dirname \"$dst\")\" && cp -r \"$src\" \"$dst\" && ls -R \"$dst\" && sha256sum \"$dst/references/command.md\"",
- "description": "Copy skill to user skills folder, verify"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-ls: cannot access 'C:/Users/DHIKSSS/.claude/skills/web-design-guidelines': No such file or directory
-C:/Users/DHIKSSS/.claude/skills/web-design-guidelines:
-SKILL.md
-references
-
-C:/Users/DHIKSSS/.claude/skills/web-design-guidelines/references:
-command.md
-d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234 *C:/Users/DHIKSSS/.claude/skills/web-design-guidelines/references/command.md
-````
-</details>
-
-## Claude
-
-`web-design-guidelines` sudah terpasang permanen di `C:\Users\DHIKSSS\.claude\skills\web-design-guidelines\`. Isinya `SKILL.md` dan `references/command.md`. Hash `command.md` masih cocok dengan yang dipatok skill (`d246b026…0234`), jadi tidak ada yang berubah waktu disalin.
-
-Skill ini baru masuk daftar di sesi berikutnya. Setelah itu total jadi 19 skill. Cara pakainya: `/web-design-guidelines <file-atau-pattern>`, atau minta "review UI saya".
-
-## Pengguna
-
-cara saya cek daftar skills bagaimana?
-
-## Claude
-
-Ada tiga cara untuk cek daftar skills:
-
-1. **Ketik `/skills`** di prompt Claude Code. Ini menampilkan semua skill yang terpasang beserta sumbernya (user, project, plugin).
-2. **Ketik `/`** saja. Muncul menu slash command, dan skill yang bisa dipanggil ada di situ. Ketik `/web` untuk menyaring.
-3. **Lihat foldernya langsung.** Skill buatan sendiri ada di `C:\Users\DHIKSSS\.claude\skills\`:
-   ```
-   ! ls ~/.claude/skills
-   ```
-   Folder ini hanya berisi skill yang dipasang sendiri, jadi skill bawaan tidak ikut tampil.
-
-Ternyata `web-design-guidelines` sudah langsung terdaftar di sesi ini, tanpa perlu restart. Totalnya sekarang 19 skill.
-
-## Pengguna
-
-sekarang, coba install skill ini npx skills add https://github.com/vercel-labs/skills --skill find-skills dan buat menjadi permanen
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd \"$TEMP\" && npx -y skills add --help 2>&1 | head -60",
- "description": "Show skills add command options",
- "timeout": 180000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-Usage: skills <command> [options]
-
-Manage Skills:
-  add <package>        Add a skill package (alias: a)
-                       e.g. vercel-labs/agent-skills
-                            notion
-                            https://notion.so/<skill-page>
-                            https://github.com/vercel-labs/agent-skills
-  use <package>@<skill>
-                       Generate a prompt for using one skill without installing it
-  remove [skills]      Remove installed skills
-  list, ls             List installed skills
-  find [query]         Search for skills interactively
-
-Find Options:
-  --owner <owner>        Search only repositories from a GitHub owner
-
-Updates:
-  update [skills...]   Update skills to latest versions (alias: upgrade)
-
-Update Options:
-  -g, --global           Update global
-… [dipotong, 2272 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd \"$TEMP\" && npx -y skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y > find_skills_out.txt 2>&1; echo \"exit $?\"; cat find_skills_out.txt",
- "description": "Install find-skills skill globally for Claude Code",
- "timeout": 300000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-exit 0
-
-│
-●   claude-code_2-1-345_agent  Agent detected — installing non-interactively
-[?25l│
-◇  Source: https://github.com/vercel-labs/skills.git
-[?25h[?25l│
-◒  Fetching skills…[1G[J◐  Fetching skills…[1G[J◓  Fetching skills…[1G[J◑  Fetching skills…[1G[J◒  Fetching skills…[1G[J◐  Fetching skills…[1G[J◓  Fetching skills…[1G[J◑  Fetching skills…[1G[J◒  Fetching skills….[1G[J◐  Fetching skills….[1G[J◓  Fetching skills….[1G[J◑  Fetching skills….[1G[J◒  Fetching skills….[1G[J◐  Fetching skills….[1G[J◓  Fetching skills….[1G[J◑  Fetching skills….[1G[J◒  Fetching skills…..[1G[J◐  Fetching skills…..[1G[J◓  Fetching skills…..[1G[J◑  Fetching skills…..[1G[J◒  Fetching skills…..[1G[J◐  Fetching skills…..[1G[J◓  Fetching skills…..[1G[J◑  Fetching skills
-… [dipotong, 1766 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "d=\"C:/Users/DHIKSSS/.claude/skills/find-skills\"; ls -laR \"$d\"; cat \"$d/SKILL.md\"",
- "description": "List and read installed find-skills files"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-C:/Users/DHIKSSS/.claude/skills/find-skills:
-total 12
-drwxr-xr-x 1 DHIKSSS 197121    0 Dec 11 21:49 .
-drwxr-xr-x 1 DHIKSSS 197121    0 Dec 11 21:49 ..
--rw-r--r-- 1 DHIKSSS 197121 5472 Dec 11 21:49 SKILL.md
----
-name: find-skills
-description: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.
----
-
-# Find Skills
-
-This skill helps you discover and install skills from the open agent skills ecosystem.
-
-## When to Use This Skill
-
-Use this skill when the user:
-
-- Asks "how do I do X" where X might be a common task with an existing skill
-- Says "find
-… [dipotong, 4861 karakter lagi]
-````
-</details>
-
-**Alat: Read**
-
-````json
-{
- "file_path": "C:\\Users\\DHIKSSS\\.claude\\skills\\find-skills\\SKILL.md"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-1	---
-2	name: find-skills
-3	description: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.
-4	---
-5	
-6	# Find Skills
-7	
-8	This skill helps you discover and install skills from the open agent skills ecosystem.
-9	
-10	## When to Use This Skill
-11	
-12	Use this skill when the user:
-13	
-14	- Asks "how do I do X" where X might be a common task with an existing skill
-15	- Says "find a skill for X" or "is there a skill for X"
-16	- Asks "can you do X" where X is a specialized capability
-17	- Expresses interest in extending agent capabilities
-18	- Want
-… [dipotong, 5115 karakter lagi]
-````
-</details>
-
-## Claude
-
-`find-skills` sudah terpasang permanen di `C:\Users\DHIKSSS\.claude\skills\find-skills\`. Saya pasang secara global untuk semua project, dalam bentuk salinan file biasa (bukan symlink), dan skill ini sudah langsung aktif di sesi ini.
-
-Total skill sekarang **20**: 18 bawaan, `web-design-guidelines`, dan `find-skills`.
-
-**Peringatan keamanan:** waktu instalasi, Snyk menandai skill ini **risiko MEDIUM** (Gen: Safe, Socket: 0 alerts). Isinya sudah saya baca. Hanya ada satu file `SKILL.md` berisi instruksi, tanpa script yang bisa dieksekusi. Kemungkinan besar yang ditandai Snyk adalah bagian Step 6: skill ini menyuruh agent memasang skill lain dengan `npx skills add <owner/repo@skill> -g -y`, artinya tanpa konfirmasi. Skill dari pihak ketiga berjalan dengan izin penuh agent, jadi skill berbahaya bisa ikut terpasang.
-
-Saran saya: kalau `find-skills` merekomendasikan skill, minta saya membaca `SKILL.md`-nya dulu sebelum dipasang. Detail temuan Snyk ada di https://skills.sh/vercel-labs/skills/find-skills/security/snyk
-
-Untuk cek daftarnya: `/skills`, atau `! npx skills ls -g`.
-
-## Pengguna
-
-cara saya menggunakan skill "find skills" bagaimana?
-
-## Claude
-
-Ada dua cara memakai `find-skills`:
-
-**1. Tanya biasa.** Skill ini terpanggil otomatis kalau pertanyaannya cocok, misalnya:
-- "Ada skill untuk testing Laravel?"
-- "Cari skill untuk bikin dokumentasi API"
-- "Bagaimana cara optimasi performa React?"
-
-**2. Panggil langsung** dengan slash command:
-```
-/find-skills tailwind
-```
-
-Alurnya begini:
-1. Saya cek leaderboard di skills.sh, lalu menjalankan `npx skills find <kata kunci>`.
-2. Hasilnya saya saring berdasarkan jumlah install, reputasi pembuat, dan stars GitHub.
-3. Saya tampilkan pilihannya lengkap dengan perintah install dan link.
-4. Kalau kamu mau, saya pasang. Tapi saya baca dulu `SKILL.md`-nya sebelum dipasang, karena ada peringatan Snyk tadi.
-
-Kalau mau cari sendiri tanpa saya:
-```
-! npx skills find laravel
-```
-Bisa juga lewat browser di https://skills.sh/
-
-Tips: pakai kata kunci yang spesifik. Misalnya `react testing` lebih baik daripada `testing` saja.
-
-## Pengguna
-
-kalau cara menggunakan skill "web-design-guidelines" bagaimana?
-
-## Claude
-
-`web-design-guidelines` adalah skill untuk **mereview kode UI**: HTML, JSX/TSX, Vue, Svelte, CSS, Blade, dan sejenisnya. Kodenya dicek terhadap aturan Web Interface Guidelines dari Vercel.
-
-Ada dua cara memakainya.
-
-**1. Panggil langsung** dengan menyebut file, folder, atau pattern:
-```
-/web-design-guidelines src/components/Navbar.tsx
-/web-design-guidelines resources/views/**/*.blade.php
-/web-design-guidelines index.html style.css
-```
-
-**2. Tanya biasa.** Skill ini terpanggil otomatis lewat permintaan seperti:
-- "Review UI saya di folder `src/`"
-- "Cek accessibility halaman login"
-- "Audit desain `index.html`"
-
-Yang dicek antara lain:
-- **Accessibility:** `alt` gambar, `aria-label`, label form, urutan heading
-- **Focus:** focus ring tidak boleh hilang (`outline: none`)
-- **Form:** `autocomplete`, `type` input yang benar, pesan error
-- **Animasi:** `prefers-reduced-motion`, tidak memakai `transition: all`
-- **Tipografi:** `…` bukan `...`, kutip lengkung
-- **Gambar:** `width`/`height`, `loading="lazy"`
-- **Anti-pattern:** `<div onClick>`, zoom diblokir, dan lain-lain
-
-Hasilnya berupa daftar temuan dengan format `file:line`. Barisnya bisa diklik untuk langsung membuka lokasinya:
-```
-## src/Login.tsx
-src/Login.tsx:18 - input lacks label
-src/Login.tsx:42 - icon button missing aria-label
-```
-
-Folder project ini (`Tugas-UTS-UAS`) masih kosong, jadi belum ada yang bisa direview. Kalau kode UI-nya sudah ada di sini atau di folder lain, sebutkan path-nya dan saya review. Setelah review, saya juga bisa memperbaiki temuannya kalau kamu minta.
-
-## Pengguna
-
-Base directory for this skill: C:\Users\DHIKSSS\.claude\skills\find-skills
-
-# Find Skills
-
-This skill helps you discover and install skills from the open agent skills ecosystem.
-
-## When to Use This Skill
-
-Use this skill when the user:
-
-- Asks "how do I do X" where X might be a common task with an existing skill
-- Says "find a skill for X" or "is there a skill for X"
-- Asks "can you do X" where X is a specialized capability
-- Expresses interest in extending agent capabilities
-- Wants to search for tools, templates, or workflows
-- Mentions they wish they had help with a specific domain (design, testing, deployment, etc.)
-
-## What is the Skills CLI?
-
-The Skills CLI (`npx skills`) is the package manager for the open agent skills ecosystem. Skills are modular packages that extend agent capabilities with specialized knowledge, workflows, and tools.
-
-**Key commands:**
-
-- `npx skills find [query] [--owner <owner>]` - Search for skills interactively or by keyword, optionally scoped to a GitHub owner
-- `npx skills add <package>` - Install a skill from GitHub or other sources
-- `npx skills update` - Update all installed skills
-
-**Browse skills at:** https://skills.sh/
-
-## How to Help Users Find Skills
-
-### Step 1: Understand What They Need
-
-When a user asks for help with something, identify:
-
-1. The domain (e.g., React, testing, design, deployment)
-2. The specific task (e.g., writing tests, creating animations, reviewing PRs)
-3. Whether this is a common enough task that a skill likely exists
-
-### Step 2: Check the Leaderboard First
-
-Before running a CLI search, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing the most popular and battle-tested options.
-
-For example, top skills for web development include:
-- `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
-- `anthropics/skills` — Frontend design, document processing (100K+ installs)
-
-### Step 3: Search for Skills
-
-If the leaderboard doesn't cover the user's need, run the find command:
-
-```bash
-npx skills find [query] [--owner <owner>]
-```
-
-For example:
-
-- User asks "how do I make my React app faster?" → `npx skills find react performance`
-- User asks "can you help me with PR reviews?" → `npx skills find pr review`
-- User asks "I need to create a changelog" → `npx skills find changelog`
-
-### Step 4: Verify Quality Before Recommending
-
-**Do not recommend a skill based solely on search results.** Always verify:
-
-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
-2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
-3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
-
-### Step 5: Present Options to the User
-
-When you find relevant skills, present them to the user with:
-
-1. The skill name and what it does
-2. The install count and source
-3. The install command they can run
-4. A link to learn more at skills.sh
-
-Example response:
-
-```
-I found a skill that might help! The "react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
-(185K installs)
-
-To install it:
-npx skills add vercel-labs/agent-skills@react-best-practices
-
-Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
-```
-
-### Step 6: Offer to Install
-
-If the user wants to proceed, you can install the skill for them:
-
-```bash
-npx skills add <owner/repo@skill> -g -y
-```
-
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
-
-## Common Skill Categories
-
-When searching, consider these common categories:
-
-| Category        | Example Queries                          |
-| --------------- | ---------------------------------------- |
-| Web Development | react, nextjs, typescript, css, tailwind |
-| Testing         | testing, jest, playwright, e2e           |
-| DevOps          | deploy, docker, kubernetes, ci-cd        |
-| Documentation   | docs, readme, changelog, api-docs        |
-| Code Quality    | review, lint, refactor, best-practices   |
-| Design          | ui, ux, design-system, accessibility     |
-| Productivity    | workflow, automation, git                |
-
-## Tips for Effective Searches
-
-1. **Use specific keywords**: "react testing" is better than just "testing"
-2. **Try alternative terms**: If "deploy" doesn't work, try "deployment" or "ci-cd"
-3. **Check popular sources**: Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`
-
-## When No Skills Are Found
-
-If no relevant skills exist:
-
-1. Acknowledge that no existing skill was found
-2. Offer to help with the task directly using your general capabilities
-3. Suggest the user could create their own skill with `npx skills init`
-
-Example:
-
-```
-I searched for skills related to "xyz" but didn't find any matches.
-I can still help you with this task directly! Would you like me to proceed?
-
-If this is something you do often, you could create your own skill:
-npx skills init my-xyz-skill
-```
-
-## Pengguna
-
-Base directory for this skill: C:\Users\DHIKSSS\.claude\skills\find-skills
-
-# Find Skills
-
-This skill helps you discover and install skills from the open agent skills ecosystem.
-
-## When to Use This Skill
-
-Use this skill when the user:
-
-- Asks "how do I do X" where X might be a common task with an existing skill
-- Says "find a skill for X" or "is there a skill for X"
-- Asks "can you do X" where X is a specialized capability
-- Expresses interest in extending agent capabilities
-- Wants to search for tools, templates, or workflows
-- Mentions they wish they had help with a specific domain (design, testing, deployment, etc.)
-
-## What is the Skills CLI?
-
-The Skills CLI (`npx skills`) is the package manager for the open agent skills ecosystem. Skills are modular packages that extend agent capabilities with specialized knowledge, workflows, and tools.
-
-**Key commands:**
-
-- `npx skills find [query] [--owner <owner>]` - Search for skills interactively or by keyword, optionally scoped to a GitHub owner
-- `npx skills add <package>` - Install a skill from GitHub or other sources
-- `npx skills update` - Update all installed skills
-
-**Browse skills at:** https://skills.sh/
-
-## How to Help Users Find Skills
-
-### Step 1: Understand What They Need
-
-When a user asks for help with something, identify:
-
-1. The domain (e.g., React, testing, design, deployment)
-2. The specific task (e.g., writing tests, creating animations, reviewing PRs)
-3. Whether this is a common enough task that a skill likely exists
-
-### Step 2: Check the Leaderboard First
-
-Before running a CLI search, check the [skills.sh leaderboard](https://skills.sh/) to see if a well-known skill already exists for the domain. The leaderboard ranks skills by total installs, surfacing the most popular and battle-tested options.
-
-For example, top skills for web development include:
-- `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
-- `anthropics/skills` — Frontend design, document processing (100K+ installs)
-
-### Step 3: Search for Skills
-
-If the leaderboard doesn't cover the user's need, run the find command:
-
-```bash
-npx skills find [query] [--owner <owner>]
-```
-
-For example:
-
-- User asks "how do I make my React app faster?" → `npx skills find react performance`
-- User asks "can you help me with PR reviews?" → `npx skills find pr review`
-- User asks "I need to create a changelog" → `npx skills find changelog`
-
-### Step 4: Verify Quality Before Recommending
-
-**Do not recommend a skill based solely on search results.** Always verify:
-
-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
-2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
-3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
-
-### Step 5: Present Options to the User
-
-When you find relevant skills, present them to the user with:
-
-1. The skill name and what it does
-2. The install count and source
-3. The install command they can run
-4. A link to learn more at skills.sh
-
-Example response:
-
-```
-I found a skill that might help! The "react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
-(185K installs)
-
-To install it:
-npx skills add vercel-labs/agent-skills@react-best-practices
-
-Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
-```
-
-### Step 6: Offer to Install
-
-If the user wants to proceed, you can install the skill for them:
-
-```bash
-npx skills add <owner/repo@skill> -g -y
-```
-
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
-
-## Common Skill Categories
-
-When searching, consider these common categories:
-
-| Category        | Example Queries                          |
-| --------------- | ---------------------------------------- |
-| Web Development | react, nextjs, typescript, css, tailwind |
-| Testing         | testing, jest, playwright, e2e           |
-| DevOps          | deploy, docker, kubernetes, ci-cd        |
-| Documentation   | docs, readme, changelog, api-docs        |
-| Code Quality    | review, lint, refactor, best-practices   |
-| Design          | ui, ux, design-system, accessibility     |
-| Productivity    | workflow, automation, git                |
-
-## Tips for Effective Searches
-
-1. **Use specific keywords**: "react testing" is better than just "testing"
-2. **Try alternative terms**: If "deploy" doesn't work, try "deployment" or "ci-cd"
-3. **Check popular sources**: Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`
-
-## When No Skills Are Found
-
-If no relevant skills exist:
-
-1. Acknowledge that no existing skill was found
-2. Offer to help with the task directly using your general capabilities
-3. Suggest the user could create their own skill with `npx skills init`
-
-Example:
-
-```
-I searched for skills related to "xyz" but didn't find any matches.
-I can still help you with this task directly! Would you like me to proceed?
-
-If this is something you do often, you could create your own skill:
-npx skills init my-xyz-skill
-```
-
-
-ARGUMENTS: cari skills untuk membuat project website/mobile (ui/ux-nya tidak terlihat AI Slop)
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd \"$TEMP\"; for q in \"frontend design\" \"ui ux\" \"design system\" \"mobile ui\" \"react native\" \"anti slop design\"; do echo \"=== $q ===\"; timeout 90 npx -y skills find \"$q\" < /dev/null 2>&1 | sed 's/\\x1b\\[[0-9;]*[a-zA-Z]//g' | head -30; done",
- "description": "Search skills registry for design-related queries",
- "timeout": 600000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-=== frontend design ===
-
-Install with npx skills add <owner/repo@skill>
-
-anthropics/skills@frontend-design 1.2M installs
-└ https://skills.sh/anthropics/skills/frontend-design
-
-vercel-labs/agent-eval@frontend-design 2.5K installs
-└ https://skills.sh/vercel-labs/agent-eval/frontend-design
-
-leonxlnx/taste-skill@design-taste-frontend 889.6K installs
-└ https://skills.sh/leonxlnx/taste-skill/design-taste-frontend
-
-vercel-labs/open-agents@frontend-design 1.1K installs
-└ https://skills.sh/vercel-labs/open-agents/frontend-design
-
-leonxlnx/taste-skill@design-taste-frontend-v1 330.4K installs
-└ https://skills.sh/leonxlnx/taste-skill/design-taste-frontend-v1
-
-pbakaus/impeccable@frontend-design 53.2K installs
-└ https://skills.sh/pbakaus/impeccable/frontend-design
-
-google-gemini/demolab@gemini-frontend-
-… [dipotong, 6278 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "for r in anthropics/skills leonxlnx/taste-skill pbakaus/impeccable nextlevelbuilder/ui-ux-pro-max-skill designed-by-ai/skills uxpilot-ai/frontend-design-skill expo/skills vercel-labs/agent-skills callstackincubator/agent-skills ceorkm/mobile-app-ui-design; do printf \"%-40s \" \"$r\"; gh api \"repos/$r\" --jq '\"\\(.stargazers_count) stars, pushed \\(.pushed_at[:10]), archived=\\(.archived)\"' 2>&1 | head -1; done",
- "description": "Fetch GitHub stars for candidate skill repos",
- "timeout": 120000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-anthropics/skills                        /usr/bin/bash: line 1: gh: command not found
-leonxlnx/taste-skill                     /usr/bin/bash: line 1: gh: command not found
-pbakaus/impeccable                       /usr/bin/bash: line 1: gh: command not found
-nextlevelbuilder/ui-ux-pro-max-skill     /usr/bin/bash: line 1: gh: command not found
-designed-by-ai/skills                    /usr/bin/bash: line 1: gh: command not found
-uxpilot-ai/frontend-design-skill         /usr/bin/bash: line 1: gh: command not found
-expo/skills                              /usr/bin/bash: line 1: gh: command not found
-vercel-labs/agent-skills                 /usr/bin/bash: line 1: gh: command not found
-callstackincubator/agent-skills          /usr/bin/bash: line 1: gh: command not found
-ceorkm/mobile-app-ui-desig
-… [dipotong, 59 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "for r in anthropics/skills leonxlnx/taste-skill pbakaus/impeccable nextlevelbuilder/ui-ux-pro-max-skill designed-by-ai/skills uxpilot-ai/frontend-design-skill expo/skills vercel-labs/agent-skills callstackincubator/agent-skills ceorkm/mobile-app-ui-design; do printf \"%-40s \" \"$r\"; curl -s \"https://api.github.com/repos/$r\" | python -c \"import sys,json;d=json.load(sys.stdin);print(d.get('stargazers_count','?'),'stars, pushed',str(d.get('pushed_at'))[:10],'|',d.get('message',''))\"; done",
- "description": "Fetch GitHub stars via public API with curl",
- "timeout": 120000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-anthropics/skills                        206995 stars, pushed 2026-12-04 | 
-leonxlnx/taste-skill                     128197 stars, pushed 2026-12-11 | 
-pbakaus/impeccable                       125272 stars, pushed 2026-12-11 | 
-nextlevelbuilder/ui-ux-pro-max-skill     162432 stars, pushed 2026-12-10 | 
-designed-by-ai/skills                    60 stars, pushed 2026-12-01 | 
-uxpilot-ai/frontend-design-skill         212 stars, pushed 2026-11-25 | 
-expo/skills                              4395 stars, pushed 2026-12-11 | 
-vercel-labs/agent-skills                 35808 stars, pushed 2026-12-11 | 
-callstackincubator/agent-skills          1726 stars, pushed 2026-10-08 | 
-ceorkm/mobile-app-ui-design              694 stars, pushed 2026-10-28 |
-````
-</details>
-
-## Claude
-
-Hasil pencarian sudah saya saring berdasarkan jumlah install dan stars GitHub. Yang paling cocok untuk UI yang tidak terlihat seperti buatan AI:
-
-### Rekomendasi utama (web dan mobile)
-
-| Skill | Install | Stars repo | Fungsi |
-|---|---|---|---|
-| `anthropics/skills@frontend-design` | 1,2 jt | 207K | Skill resmi Anthropic. Dibuat khusus agar UI tidak bergaya "AI slop" generik (font Inter, gradasi ungu, layout template), dengan arah estetika yang berani dan konsisten. |
-| `leonxlnx/taste-skill@design-taste-frontend` | 890 rb | 128K | Fokus pada "selera" desain: tipografi, spacing, dan hierarki supaya hasil tidak terlihat generik. |
-| `pbakaus/impeccable@frontend-design` | 53 rb | 125K | Dibuat Paul Bakaus. Isinya aturan desain detail plus daftar anti-pattern AI. |
-| `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` | 505 rb | 162K | Database besar berisi style, palet warna, dan pasangan font untuk web dan mobile. Lebih berat karena memakai script Python. |
-
-### Khusus mobile
-
-| Skill | Install | Stars repo | Fungsi |
-|---|---|---|---|
-| `vercel-labs/agent-skills@vercel-react-native-skills` | 308 rb | 36K | Best practice React Native dari Vercel |
-| `expo/skills@expo-design-system` | 27 rb | 4,4K | Design system resmi Expo |
-| `callstackincubator/agent-skills@react-native-best-practices` | 36 rb | 1,7K | Performa dan pola React Native |
-
-### Sebaiknya dihindari
-- `designed-by-ai/skills@design-mobile-apps`: install-nya 1,9 juta tapi repo-nya hanya **60 stars**. Angka install kemungkinan besar dipompa.
-- `uxpilot-ai/...@ui-design`: 255 ribu install, hanya 212 stars. Mencurigakan dengan alasan yang sama.
-- Skill yang namanya "anti-slop-design": semuanya di bawah 300 install dan dari pembuat yang tidak dikenal.
-
-### Saran saya
-Kombinasi ringan yang sudah cukup:
-- **Web:** `frontend-design` (Anthropic) + `design-taste-frontend` (taste-skill). `web-design-guidelines` yang sudah terpasang dipakai untuk review akhir.
-- **Mobile:** tambahkan `vercel-react-native-skills`. Kalau pakai Expo, tambahkan juga `expo-design-system`.
-
-Perintah install (global):
-```
-npx skills add anthropics/skills --skill frontend-design -g -a claude-code --copy -y
-npx skills add leonxlnx/taste-skill --skill design-taste-frontend -g -a claude-code --copy -y
-```
-
-Sebelum memasang, saya akan baca `SKILL.md` tiap skill dan cek hasil audit keamanannya, seperti yang saya lakukan untuk `find-skills`.
-
-Project kamu nanti web, mobile, atau keduanya? Mau saya pasang dua skill web di atas, plus `vercel-react-native-skills` kalau ada mobile-nya?
-
-## Pengguna
-
-keduanya, pasang secara permanen agar saya bisa pakai di project lain
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd \"$TEMP\"; for s in \"anthropics/skills frontend-design\" \"leonxlnx/taste-skill design-taste-frontend\" \"vercel-labs/agent-skills vercel-react-native-skills\"; do set -- $s; echo \"===== $2\"; npx -y skills add \"$1\" --skill \"$2\" -g -a claude-code --copy -y 2>&1 | sed 's/\\x1b\\[[0-9;]*[a-zA-Z]//g' | grep -vE 'Fetching|^│$' ; done",
- "description": "Install three design skills globally for Claude Code",
- "timeout": 600000
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-<persisted-output>
-Output too large (30.1KB). Full output saved to: C:\Users\DHIKSSS\.claude\projects\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\04bf3555-f5ca-4e7e-9802-ff58fb0f36f6\tool-results\bd2cg8k35.txt
-
-Preview (first 2KB):
-===== frontend-design
-
-●   claude-code_2-1-345_agent  Agent detected — installing non-interactively
-[?25l│
-◇  Source: https://github.com/anthropics/skills.git
-[?25h[?25l│
-◒  Cloning repository…◐  Cloning repository…◓  Cloning repository…◑  Cloning repository…◒  Cloning repository…◐  Cloning repository…◓  Cloning repository…◑  Cloning repository…◒  Cloning repository….◐  Cloning repository….◓  Cloning repository….◑  Cloning repository….◒  Cloning repository….◐  Cloning repository….◓  Cloning repository….◑  Cloning repository….◒  Cloning repository…..◐  Clonin
-… [dipotong, 1486 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "f='C:/Users/DHIKSSS/.claude/projects/D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS/04bf3555-f5ca-4e7e-9802-ff58fb0f36f6/tool-results/bd2cg8k35.txt'; sed 's/[◒◐◓◑][^◒◐◓◑◇]*//g' \"$f\" | grep -E '=====|Gen|Risk|WARN|FAIL|find|✓|✗|rror|Installed|complete|frontend|taste|react-native|Review' | head -60; echo; ls -1 C:/Users/DHIKSSS/.claude/skills/",
- "description": "Extract install results and security audit lines"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-===== frontend-design
-�  Security Risk Assessments 
-�  Installation complete
-�  Installed 1 skill 
-===== design-taste-frontend
-�  Source: https://github.com/leonxlnx/taste-skill.git
-�  Security Risk Assessments 
-�  Installation complete
-�  Installed 1 skill 
-===== vercel-react-native-skills
-�  Security Risk Assessments 
-�  Installation complete
-�  Installed 1 skill 
-
-design-taste-frontend
-find-skills
-frontend-design
-synced
-vercel-react-native-skills
-web-design-guidelines
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "f='C:/Users/DHIKSSS/.claude/projects/D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS/04bf3555-f5ca-4e7e-9802-ff58fb0f36f6/tool-results/bd2cg8k35.txt'; grep -aE '=====|Safe|alert|Risk|WARN|HIGH|MEDIUM|CRITICAL' \"$f\" | grep -av Cloning; echo; ls -la C:/Users/DHIKSSS/.claude/skills/synced; cd C:/Users/DHIKSSS/.claude/skills && find frontend-design design-taste-frontend vercel-react-native-skills -type f | head -50",
- "description": "Show audit results and installed file list"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-===== frontend-design
-◇  Security Risk Assessments ─────────────────────────────────────╮
-│  frontend-design  Safe              0 alerts          Low Risk  │
-===== design-taste-frontend
-◇  Security Risk Assessments ──────────────────────────────────────────────────╮
-│  design-taste-frontend  Critical Risk     0 alerts          Med Risk         │
-│  design-taste-frontend · Gen Agent Trust Hub · FAIL · CRITICAL · EXTERNAL    │
-│  design-taste-frontend · Snyk · WARN · MEDIUM                                │
-│    Risk: MEDIUM · 1 issue                                                    │
-===== vercel-react-native-skills
-◇  Security Risk Assessments ────────────────────────────────────────────────╮
-│  vercel-react-native-skills  Safe              0 alerts          Low Risk  │
-
-total 12
-drwxr-xr
-… [dipotong, 3435 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd C:/Users/DHIKSSS/.claude/skills/design-taste-frontend; echo \"files: $(find . -type f | wc -l), size: $(du -sh . | cut -f1)\"; find . -type f ! -path './assets/components/*' ! -path './assets/backgrounds/*'; echo \"--- suspicious patterns\"; grep -rnoE '(child_process|execSync|spawn\\(|exec\\(|eval\\(|new Function|curl |wget |Invoke-WebRequest|powershell|rm -rf|process\\.env|fetch\\([\"'\"'\"'`]https?://[^\"'\"'\"'` ]+|https?://[a-zA-Z0-9.-]+)' . | sed 's/\\(.\\{160\\}\\).*/\\1/' | sort | uniq -c | sort -rn | head -60",
- "description": "Scan design-taste-frontend for risky code and external URLs"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-<persisted-output>
-Output too large (56.7KB). Full output saved to: C:\Users\DHIKSSS\.claude\projects\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\04bf3555-f5ca-4e7e-9802-ff58fb0f36f6\tool-results\b3xwmfndu.txt
-
-Preview (first 2KB):
-files: 1631, size: 39M
-./assets/diagrams/demo.html
-./assets/diagrams/diagram.css
-./assets/diagrams/diagram.js
-./assets/diagrams/lab.html
-./assets/diagrams/mount.js
-./assets/diagrams/presets.json
-./assets/effects/ascii-shade/effect.js
-./assets/effects/ascii-shade/meta.json
-./assets/effects/aurora-curtains/effect.js
-./assets/effects/aurora-curtains/meta.json
-./assets/effects/bayer-dither/effect.js
-./assets/effects/bayer-dither/meta.json
-./assets/effects/caustics/effect.js
-./assets/effects/caustics/meta.json
-./assets/effects/contour-lines/effect.js
-./assets/effect
-… [dipotong, 1498 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd C:/Users/DHIKSSS/.claude/skills/design-taste-frontend; echo \"--- non-asset files\"; find . -type f ! -path './assets/*' | head -40; echo \"--- node/shell scripts\"; find . -type f \\( -name '*.mjs' -o -name '*.cjs' -o -name '*.sh' -o -name '*.ps1' -o -name '*.py' -o -name 'package.json' \\) | head -40; echo \"--- exec/network in scripts\"; grep -rlE 'child_process|execSync|spawnSync|require\\(.https?.\\)|from .node:https?.' --include='*.mjs' --include='*.js' --include='*.cjs' --include='*.sh' --include='*.py' . | head; echo \"--- unique external hosts\"; grep -rhoE 'https?://[a-zA-Z0-9.-]+' . | sort | uniq -c | sort -rn | head -30",
- "description": "Narrow scan to scripts, exec and network hosts"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
---- non-asset files
-./library/palettes.json
-./library/type.json
-./references/backgrounds.md
-./references/cards.md
-./references/copy-moves.md
-./references/copy-registers.md
-./references/copy-tells.md
-./references/copy-voice.md
-./references/copy.md
-./references/diagrams.md
-./references/effects-creative.md
-./references/effects-objects.md
-./references/effects-usage.md
-./references/gate.md
-./references/icons.md
-./references/layout-v4.md
-./references/moments.md
-./references/motion.md
-./references/perf.md
-./references/photos.md
-./references/scenes.md
-./references/sections-library.md
-./references/sections.md
-./references/system.md
-./scripts/consistency.mjs
-./scripts/copy-lint.mjs
-./scripts/effects.mjs
-./scripts/fx-gallery.template.html
-./scripts/fx-lab.template.html
-./scripts/gate.mjs
-./scripts/ic
-… [dipotong, 2026 karakter lagi]
-````
-</details>
-
-## Claude
-
-Tiga skill sudah terpasang. Sekarang saya sedang memeriksa `design-taste-frontend` karena audit Gen Agent Trust Hub menandainya **CRITICAL**.
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd C:/Users/DHIKSSS/.claude/skills/design-taste-frontend; echo \"--- exec calls\"; grep -rnE 'child_process|execSync|execFileSync|spawnSync|spawn\\(|exec\\(' --include='*.mjs' . | sed 's/\\(.\\{200\\}\\).*/\\1/' | head -40; echo \"--- npx/npm/install in SKILL.md & scripts\"; grep -nE 'npx|npm i|npm install|pip install|curl|download|playwright|puppeteer' SKILL.md scripts/*.mjs | sed 's/\\(.\\{200\\}\\).*/\\1/' | head -40",
- "description": "Inspect exec calls and install instructions in skill"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
---- exec calls
-./assets/backgrounds/check.mjs:20:import { spawn, execFileSync } from 'node:child_process';
-./assets/backgrounds/check.mjs:40:  const css = execFileSync('node', [path.join(SKILL, 'scripts', 'start.mjs'), 'css', '--page', 'software', '--palette', id, '--type', 'hanken', '--radius', 'soft', '-
-./assets/backgrounds/check.mjs:79:const child = spawn(findChrome(), ['--headless=new', `--user-data-dir=${prof}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
-./assets/backgrounds/check.mjs:81:const kill = () => { if (child.exitCode != null) return; try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { try {
-./assets/layout/check.mjs:27:import { spawn, execFileSync } from 'node:child_process';
-./assets/layo
-… [dipotong, 7831 karakter lagi]
-````
-</details>
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd C:/Users/DHIKSSS/.claude/skills/design-taste-frontend/scripts; grep -nE 'spawnSync\\(' photos.mjs | head; echo ---; grep -nE \"fetch\\(|https?://[a-z0-9.-]+\" photos.mjs icons.mjs | grep -vE '^\\S+:[0-9]+:\\s*//' | sed 's/\\(.\\{180\\}\\).*/\\1/' | head -25; echo ---; sed -n 340,360p gate.mjs | cut -c1-200",
- "description": "Check download targets and gate.mjs detection patterns"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-808:const FFMPEG = (() => { try { return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0; } catch { return false; } })();
-817:  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', 'pipe:0', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', '-f', 'webp', 'pipe:1'], { input: buf, maxBuffer: 1 << 28 });
-826:  const r = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', from, '-vf', vf, '-c:v', 'libwebp', '-quality', '74', '-compression_level', '6', to]);
----
-photos.mjs:87:const UA = 'taste-skill-photos/1.0 (+https://github.com/Leonxlnx/taste-skill)';
-photos.mjs:667:    const u = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
-photos.mjs:676:        const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json'
-… [dipotong, 3456 karakter lagi]
-````
-</details>
-
-## Claude
-
-Ketiga skill sudah terpasang permanen di `C:\Users\DHIKSSS\.claude\skills\`, jadi bisa dipakai di project mana pun. Ketiganya juga sudah langsung aktif di sesi ini. Total skill sekarang **23**.
-
-| Skill | Audit keamanan | Isi |
-|---|---|---|
-| `frontend-design` (Anthropic) | Safe, Low Risk | `SKILL.md` + LICENSE |
-| `vercel-react-native-skills` (Vercel) | Safe, Low Risk | Panduan React Native / Expo |
-| `design-taste-frontend` (taste-skill) | **Gen: CRITICAL**, Snyk: Medium | 1.631 file, 39 MB, termasuk script Node |
-
-**Peringatan untuk `design-taste-frontend`:** satu auditor menandainya CRITICAL dengan kategori "EXTERNAL". Saya sudah memindai kodenya dengan mencari pola berbahaya. Tidak semua 1.631 file saya baca satu per satu. Yang saya temukan:
-- Script-nya menjalankan Chrome headless di komputer kamu untuk mengecek hasil halaman, lalu menutupnya dengan `taskkill`. Kalau ffmpeg terpasang, ffmpeg dipakai untuk konversi gambar ke WebP.
-- Script-nya **mengunduh dari internet**: foto dari Wikimedia Commons dan picsum.photos, serta ikon dari `cdn.jsdelivr.net` dengan versi yang dipatok. Kemungkinan besar ini penyebab tanda "EXTERNAL".
-- Tidak ditemukan pengiriman data keluar, akses `process.env`, atau `eval`. Daftar pola "webdriver/puppeteer" di `gate.mjs` adalah pemeriksa yang menandai website yang mencoba mendeteksi browser otomatis. Fungsinya mengecek, bukan menyerang.
-
-Kesimpulan saya: skill ini tidak terlihat jahat, tapi paling berat dan paling banyak menjalankan kode. Kalau ragu, hapus saja. `frontend-design` dari Anthropic sudah cukup untuk menghindari UI yang terlihat seperti buatan AI.
-
-Mau `design-taste-frontend` tetap dipasang, atau saya hapus?
-
-## Pengguna
-
-tetap di pasang
-
-## Claude
-
-Oke, `design-taste-frontend` tetap terpasang. Total sekarang 23 skill.
-
-Untuk project web dan mobile, keempat skill desain bisa dipakai begini:
-
-| Kapan | Skill | Contoh |
-|---|---|---|
-| Menentukan arah desain | `frontend-design` | "Buat landing page toko kopi, gaya editorial" |
-| Membangun website | `design-taste-frontend` | `/design-taste-frontend landing page SaaS` |
-| Aplikasi mobile | `vercel-react-native-skills` | "Buat screen login React Native/Expo" |
-| Review akhir | `web-design-guidelines` | `/web-design-guidelines src/**/*.tsx` |
-
-Kebanyakan skill ini terpanggil otomatis kalau permintaannya cocok, jadi kamu tidak wajib mengetik slash command.
-
-Satu hal soal `design-taste-frontend`: skill ini butuh **Google Chrome** untuk pengecekan halaman. ffmpeg juga dipakai kalau ada, untuk mengubah foto ke WebP. Kalau Chrome tidak terpasang, langkah pengecekannya bisa gagal.
-
-## Pengguna
-
-cek apakah chrome sudah terpasang
-
-**Alat: Bash**
-
-````json
-{
- "command": "cd C:/Users/DHIKSSS/.claude/skills/design-taste-frontend; grep -n -A12 'function findChrome' scripts/perf.mjs | cut -c1-220 | head -20",
- "description": "Show how skill locates Chrome"
-}
-````
-
-**Alat: PowerShell**
-
-````json
-{
- "command": "$paths = @(\"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\", \"${env:ProgramFiles(x86)}\\Google\\Chrome\\Application\\chrome.exe\", \"$env:LOCALAPPDATA\\Google\\Chrome\\Application\\chrome.exe\", \"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\", \"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\")\nforeach ($p in $paths) { if (Test-Path $p) { \"{0}  v{1}\" -f $p, (Get-Item $p).VersionInfo.ProductVersion } else { \"MISSING  $p\" } }\nforeach ($c in 'node','ffmpeg') { $g = Get-Command $c -ErrorAction SilentlyContinue; if ($g) { \"$c : $($g.Source)\" } else { \"$c : not found\" } }",
- "description": "Check Chrome, Edge, Node and ffmpeg install"
-}
-````
-
-<details><summary>Hasil alat</summary>
-
-````text
-78:function findChrome() {
-79-  const c = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-80-    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'];
-81-  const f = c.find(p => p && fs.existsSync(p));
-82-  if (!f) throw new Error('no Chrome found (set CHROME_PATH)');
-83-  return f;
-84-}
-85-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
-86-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image
-… [dipotong, 357 karakter lagi]
-````
-</details>
-
-<details><summary>Hasil alat</summary>
-
-````text
-C:\Program Files\Google\Chrome\Application\chrome.exe  v158.0.8127.109
-MISSING  C:\Program Files (x86)\Google\Chrome\Application\chrome.exe
-MISSING  C:\Users\DHIKSSS\AppData\Local\Google\Chrome\Application\chrome.exe
-MISSING  C:\Program Files\Microsoft\Edge\Application\msedge.exe
-C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe  v158.0.4370.61
-node : C:\Program Files\nodejs\node.exe
-ffmpeg : C:\Users\DHIKSSS\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe
-````
-</details>
-
-## Claude
-
-Chrome sudah terpasang (v158) di `C:\Program Files\Google\Chrome\Application\chrome.exe`. Path ini yang pertama dicari script `design-taste-frontend`, jadi Chrome akan langsung ketemu tanpa pengaturan apa pun.
-
-Yang lain juga sudah ada:
-- **Edge** (v158): cadangan otomatis kalau Chrome tidak ketemu.
-- **Node.js** di `C:\Program Files\nodejs\node.exe`: dipakai untuk menjalankan script skill.
-- **ffmpeg** 9.0.2 (dari WinGet): dipakai untuk konversi foto ke WebP.
-
-Semua yang dibutuhkan `design-taste-frontend` sudah tersedia.
+Alat: Claude Code (model Claude). Diekspor dari file sesi `.jsonl`. Kata sandi, token, dan nama pengguna FTP disamarkan dengan `[disembunyikan]`. Blok pemikiran internal dan gambar tidak disertakan; keluaran alat dipotong agar ringkas. Salinan dimulai dari awal pembuatan proyek; percakapan sebelumnya (pemasangan skill) tidak disertakan.
 
 ## Pengguna
 
@@ -9596,6 +8409,265 @@ Isi chat ini hanya sampai pesan Anda yang terakhir. Tepat sebelum commit saya ek
 Sebaiknya Anda baca sekilas dulu file `chat/sesi-claude-code.md` sebelum dikirim ke dosen.
 
 Mau saya ekspor ulang chat, commit `chat/sesi-claude-code.md`, `README.md`, dan `[disembunyikan]/index.php`, push ke GitHub, lalu upload `index.php` ke InfinityFree?
+
+## Pengguna
+
+boleh, lanjutkan
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && python .taste-skill/ekspor-chat.py \"C:/Users/DHIKSSS/.claude/projects/D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS/04bf3555-f5ca-4e7e-9802-ff58fb0f36f6.jsonl\" chat/sesi-claude-code.md && echo \"temuan: $(grep -cE 'if0_[0-9]|gh[pousr]_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9]|sk-[A-Za-z0-9]{20}' chat/sesi-claude-code.md)\" && git add chat/sesi-claude-code.md README.md [disembunyikan]/index.php && git status --short && git commit -q -m \"Tambah salinan sesi chat (rahasia disamarkan) dan tautannya\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin main 2>&1 | tail -2; git log --oneline -1",
+ "description": "Re-export chat, scan, commit and push",
+ "timeout": 60000
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+ditulis chat/sesi-claude-code.md 442958 byte; nilai .env.ftp dicek: 3
+temuan: 0
+warning: in the working copy of 'chat/sesi-claude-code.md', CRLF will be replaced by LF the next time Git touches it
+M  README.md
+A  chat/sesi-claude-code.md
+M  [disembunyikan]/index.php
+356bedb Tambah salinan sesi chat (rahasia disamarkan) dan tautannya
+````
+</details>
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && grep -nE '^\\s*#|\\$1|\\$@|for ' deploy/upload.sh | head -20",
+ "description": "Check upload script arguments"
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+1:#!/usr/bin/env bash
+2:# Upload folder [disembunyikan]/ ke InfinityFree lewat FTP.
+3:# Kredensial dibaca dari .env.ftp (di-gitignore), isinya:
+4:#   FTP_HOST=ftpupload.net
+5:#   FTP_USER=if0_[disembunyikan]
+6:#   FTP_PASS=[disembunyikan]            <- jangan ditempel ke chat
+7:#   FTP_DIR=[disembunyikan]          (opsional, default [disembunyikan])
+15:# Password lewat file netrc sementara, tidak muncul di daftar proses atau log.
+````
+</details>
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && bash deploy/upload.sh 2>&1 | sed -E 's/(if0_)[0-9]+/\\1[disembunyikan]/g' | tail -5 && node tests/e2e.mjs https://mighty.infinityfreeapp.com/ 2>&1 | tail -2",
+ "description": "Upload site to InfinityFree and run live e2e test",
+ "timeout": 600000
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+terunggah: hitung.php
+  terunggah: index.php
+  terunggah: lib/progresi.php
+  terunggah: lib/tampilan.php
+Selesai: 11 file ke ftp://ftpupload.net/[disembunyikan]/
+OK: semua uji interaksi lulus
+````
+</details>
+
+**Alat: Bash**
+
+````json
+{
+ "command": "P=$(mktemp -d) && \"/c/Program Files/Google/Chrome/Application/chrome.exe\" --headless=new --disable-gpu --no-first-run --user-data-dir=\"$P\" --virtual-time-budget=8000 --dump-dom \"https://mighty.infinityfreeapp.com/?v=$(date +%s)\" 2>/dev/null | grep -o '<a href=\"[^\"]*chat[^\"]*\">[^<]*' ; rm -rf \"$P\"",
+ "description": "Confirm chat link on live site footer",
+ "timeout": 60000
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+<a href="https://github.com/imadecash/mighty/blob/main/chat/sesi-claude-code.md">Riwayat sesi chat
+````
+</details>
+
+**Alat: Read**
+
+````json
+{
+ "file_path": "C:\\Users\\DHIKSSS\\.claude\\projects\\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\\memory\\ippl-tugas-web-php.md"
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+1	---
+2	name: ippl-tugas-web-php
+3	description: "IPPL semester 5 assignment — PHP web app solving a daily problem, hosted on InfinityFree, designed in Figma via figma-cli first"
+4	metadata:
+5	  node_type: memory
+6	  type: project
+7	  originSessionId: 04bf3555-f5ca-4e7e-9802-ff58fb0f36f6
+8	  modified: 2026-12-11T16:39:11.305Z
+9	---
+10	
+11	Lecturer brief (IPPL Tugas/UTS/UAS): pick a real everyday problem, state who has it and what they want to do more easily; build a PHP web app with ONE main feature answering it. Main feature must be usable without login; use sample data if needed. Submit: GitHub repo link (code + how to run), proof it works or live URL, and a copy of the LLM chat session (link to file in GitHub if too big). Mask passwords/tokens as `[disembunyikan]` in the submitted copy.
+
+… [dipotong, 2604 karakter lagi]
+````
+</details>
+
+## Claude
+
+Situs sudah diperbarui dan semua tes lulus. Terakhir saya catat status tugas di memori proyek.
+
+**Alat: Edit**
+
+````json
+{
+ "replace_all": false,
+ "file_path": "C:\\Users\\DHIKSSS\\.claude\\projects\\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\\memory\\ippl-tugas-web-php.md",
+ "old_string": "Remaining deliverable: masked chat transcript in repo.",
+ "new_string": "HTTPS now works (InfinityFree system-wide SSL on free subdomain).\n- 2026-12-12: all deliverables done. Explanation PDF `docs/penjelasan-sistem.pdf` (source `.taste-skill/penjelasan-sistem.html`). Masked transcript `chat/sesi-claude-code.md` made by `.taste-skill/ekspor-chat.py <jsonl> <out>` (masks .env.ftp values + token patterns, skips thinking/images, caps tool output 800 chars to stay renderable on GitHub); linked from CHAT_URL in index.php and README. Re-run the export before any later resubmission, since the chat keeps growing."
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+The file C:\Users\DHIKSSS\.claude\projects\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\memory\ippl-tugas-web-php.md has been updated successfully.
+````
+</details>
+
+## Claude
+
+Salinan chat sudah ada di GitHub dan situs online sudah diperbarui. Setelah upload, uji interaksi di situs online lulus, dan footer sekarang menampilkan tautan "Riwayat sesi chat".
+
+Sebelum di-commit, chat saya ekspor ulang lalu saya pindai lagi. Tidak ada kata sandi, token, atau nama pengguna FTP yang tersisa. Commit-nya `356bedb` dan sudah di-push.
+
+**Untuk dikumpulkan ke dosen:**
+- Repositori: https://github.com/imadecash/mighty
+- Aplikasi online: https://mighty.infinityfreeapp.com
+- Salinan sesi chat: https://github.com/imadecash/mighty/blob/main/chat/sesi-claude-code.md
+- Penjelasan sistem (PDF): https://github.com/imadecash/mighty/blob/main/docs/penjelasan-sistem.pdf
+- Bukti fitur berjalan: tangkapan layar di README
+
+Salinan chat hanya berisi isi sampai pesan "boleh, lanjutkan" ini. Kalau nanti masih ada perubahan dan chat bertambah, ekspor ulang sebelum dikumpulkan; tinggal minta saya.
+
+## Pengguna
+
+untuk sesi chat, tidak perlu melampirkan dari chat pemasangan skill. Langsung ke pembuatan saja
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && awk '/^## (Pengguna|Ringkasan)/{getline; getline; print NR\": \"substr($0,1,140)}' chat/sesi-claude-code.md | head -20",
+ "description": "List first user messages with line numbers"
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+7: Run `npx skills use "https://github.com/vercel-labs/agent-skills" --skill "web-design-guidelines"` and follow the generated skill instructio
+137: saya ingin bertnya, sekarang kamu sudah ada berapa skills?
+168: buat itu menjadi permanen
+201: cara saya cek daftar skills bagaimana?
+219: sekarang, coba install skill ini npx skills add https://github.com/vercel-labs/skills --skill find-skills dan buat menjadi permanen
+368: cara saya menggunakan skill "find skills" bagaimana?
+400: kalau cara menggunakan skill "web-design-guidelines" bagaimana?
+440: Base directory for this skill: C:\Users\DHIKSSS\.claude\skills\find-skills
+581: Base directory for this skill: C:\Users\DHIKSSS\.claude\skills\find-skills
+859: keduanya, pasang secara permanen agar saya bisa pakai di project lain
+1111: tetap di pas
+… [dipotong, 872 karakter lagi]
+````
+</details>
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && python - <<'EOF'\np='.taste-skill/ekspor-chat.py'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"SRC, OUT = sys.argv[1], sys.argv[2]\\n\",\"SRC, OUT = sys.argv[1], sys.argv[2]\\nMULAI = sys.argv[3] if len(sys.argv) > 3 else ''  # potongan pesan pengguna tempat salinan dimulai\\naktif = not MULAI\\n\")\ns=s.replace(\"    for b in c or []:\\n        k = b.get('type')\\n\",\"    for b in c or []:\\n        k = b.get('type')\\n        if not aktif:\\n            aktif = t == 'user' and k == 'text' and MULAI in b['text']\\n            if not aktif:\\n                continue\\n\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\npython .taste-skill/ekspor-chat.py \"C:/Users/DHIKSSS/.claude/projects/D--PERKULIAHAN-SEMESTER-5-IP
+… [dipotong, 406 karakter lagi]
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+ditulis chat/sesi-claude-code.md 402093 byte; nilai .env.ftp dicek: 3
+# Salinan sesi chat — Mighty (Tugas IPPL)
+
+Alat: Claude Code (model Claude). Diekspor dari file sesi `.jsonl`. Kata sandi, token, dan nama pengguna FTP disamarkan dengan `[disembunyikan]`. Blok pemikiran
+
+## Pengguna
+
+oke, sekarang kita akan mulai membuat sebuah project website yang sudah terhosting (hosting menggunakan "infinityfree", karena itu platfrom hosting yang gratis)
+
+**Alat: ToolSearch**
+
+````json
+{
+temuan: 0
+````
+</details>
+
+**Alat: Bash**
+
+````json
+{
+ "command": "cd \"D:/PERKULIAHAN/SEMESTER 5/IPPL/Tugas-UTS-UAS\" && python - <<'EOF'\np='.taste-skill/ekspor-chat.py'\ns=open(p,encoding='utf-8').read()\ns=s.replace(\"'Blok pemikiran internal dan gambar tidak disertakan; keluaran alat dipotong agar ringkas.\\\\n']\",\n \"'Blok pemikiran internal dan gambar tidak disertakan; keluaran alat dipotong agar ringkas.'\\n       + (' Salinan dimulai dari awal pembuatan proyek; percakapan sebelumnya (pemasangan skill) tidak disertakan.' if MULAI else '') + '\\\\n']\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\npython .taste-skill/ekspor-chat.py \"C:/Users/DHIKSSS/.claude/projects/D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS/04bf3555-f5ca-4e7e-9802-ff58fb0f36f6.jsonl\" chat/sesi-claude-code.md \"kita akan mulai membuat sebuah project website\" &
+… [dipotong, 123 karakter lagi]
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+ditulis chat/sesi-claude-code.md 403624 byte; nilai .env.ftp dicek: 3
+Alat: Claude Code (model Claude). Diekspor dari file sesi `.jsonl`. Kata sandi, token, dan nama pengguna FTP disamarkan dengan `[disembunyikan]`. Blok pemikiran internal dan gambar tidak disertakan; keluaran alat dipotong agar ringkas. Salinan dimulai dari awal pembuatan proyek; percakapan sebelumnya (pemasangan skill) tidak disertakan.
+warning: in the working copy of 'chat/sesi-claude-code.md', CRLF will be replaced by LF the next time Git touches it
+ chat/sesi-claude-code.md | 1405 +++++++---------------------------------------
+ 1 file changed, 217 insertions(+), 1188 deletions(-)
+````
+</details>
+
+**Alat: Edit**
+
+````json
+{
+ "replace_all": false,
+ "file_path": "C:\\Users\\DHIKSSS\\.claude\\projects\\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\\memory\\ippl-tugas-web-php.md",
+ "old_string": "`.taste-skill/ekspor-chat.py <jsonl> <out>`",
+ "new_string": "`.taste-skill/ekspor-chat.py <jsonl> <out> \"kita akan mulai membuat sebuah project website\"` (3rd arg = start marker; user wants skill-install chat excluded, start at project creation)"
+}
+````
+
+<details><summary>Hasil alat</summary>
+
+````text
+The file C:\Users\DHIKSSS\.claude\projects\D--PERKULIAHAN-SEMESTER-5-IPPL-Tugas-UTS-UAS\memory\ippl-tugas-web-php.md has been updated successfully.
+````
+</details>
+
+## Claude
+
+Salinan chat sudah diekspor ulang, sekarang mulai dari pesan Anda "oke, sekarang kita akan mulai membuat sebuah project website…". Semua percakapan pemasangan skill sebelumnya sudah tidak ikut. Ukurannya turun dari 443 KB ke 404 KB.
+
+Di bagian atas file saya tambahkan satu kalimat bahwa salinan dimulai dari awal pembuatan proyek dan pemasangan skill tidak disertakan. Dengan begitu dosen tidak mengira ada bagian yang hilang. Pemindaian ulang tidak menemukan kata sandi, token, atau nama pengguna FTP.
+
+Perubahan ini baru ada di komputer Anda. Tautan chat tidak berubah, jadi situs online tidak perlu di-upload ulang.
+
+Mau saya commit file `chat/sesi-claude-code.md` lalu push ke GitHub?
 
 ## Pengguna
 
