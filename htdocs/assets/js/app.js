@@ -35,10 +35,26 @@
     simpan();
   }
 
-  async function kirim(aksi, set) {
+  // Angka beban bergulir dari nilai lama ke nilai baru (langkah 0,25 kg seperti piring terkecil per sisi).
+  function gulir(el, dari, ke) {
+    const mulai = performance.now();
+    const langkah = (t) => {
+      const p = Math.min(1, (t - mulai) / 650), e = 1 - (1 - p) ** 3;
+      el.textContent = fmt.format(p < 1 ? Math.round((dari + (ke - dari) * e) * 4) / 4 : ke);
+      if (p < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  }
+
+  // gerak: 'hasil' (setelah Hitung) atau 'ganti' (pindah latihan); kosong = tanpa animasi.
+  async function kirim(aksi, set, gerak) {
     const tombol = alat.querySelector('button[type=submit]');
     const teks = tombol?.textContent;
+    const animasi = gerak && gerakHalus();
+    const angkaLama = parseFloat(alat.querySelector('#hasil .angka .nilai')?.textContent.replace(',', '.'));
+    const posLama = alat.querySelector('.daftar-latihan a[aria-current]')?.getBoundingClientRect();
     if (tombol) { tombol.disabled = true; tombol.textContent = aksi === 'hitung' ? 'Menghitung…' : 'Memuat…'; }
+    if (animasi && gerak === 'ganti') alat.classList.add('memuat');
     try {
       const r = await fetch('hitung.php', {
         method: 'POST',
@@ -47,8 +63,25 @@
       });
       const j = await r.json();
       if (!j.html) throw new Error('tanpa html');
+      alat.classList.remove('animasi-hasil', 'animasi-ganti', 'memuat');
       alat.innerHTML = j.html;
-      if (j.hasil) document.querySelector('.diagram')?.setAttribute('data-aksi-aktif', j.hasil.aksi);
+      const diagram = document.querySelector('.diagram');
+      if (j.hasil && diagram && diagram.dataset.aksiAktif !== j.hasil.aksi) {
+        diagram.dataset.aksiAktif = j.hasil.aksi;
+        if (animasi) diagram.querySelector(`[data-jalur="${j.hasil.aksi}"]`)?.animate(
+          [{ boxShadow: '0 0 0 0 rgb(25 196 138 / .45)' }, { boxShadow: '0 0 0 16px rgb(25 196 138 / 0)' }], { duration: 900, easing: 'ease-out' });
+      }
+      if (animasi) {
+        alat.classList.add('animasi-hasil');
+        if (gerak === 'ganti') alat.classList.add('animasi-ganti');
+        const nilai = alat.querySelector('#hasil .angka .nilai');
+        if (nilai && j.hasil && Number.isFinite(angkaLama) && angkaLama !== j.hasil.beban) gulir(nilai, angkaLama, j.hasil.beban);
+        const baru = alat.querySelector('.daftar-latihan a[aria-current]');
+        if (baru && posLama) { // penanda latihan aktif bergeser dari posisi lama
+          const r = baru.getBoundingClientRect();
+          baru.animate([{ transform: `translateY(${posLama.top - r.top}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::before' });
+        }
+      }
       if (aksi !== 'hitung') return;
       if (j.galat) {
         alat.querySelector('[aria-invalid="true"]')?.focus();
@@ -60,6 +93,7 @@
       const h = document.getElementById('hasil');
       if (h && h.getBoundingClientRect().top > innerHeight) h.scrollIntoView({ behavior: gerakHalus() ? 'smooth' : 'auto', block: 'start' });
     } catch {
+      alat.classList.remove('memuat');
       if (tombol) { tombol.disabled = false; tombol.textContent = teks; }
       const h = document.getElementById('hasil');
       if (h) h.innerHTML = '<p class="label">Sesi berikutnya</p><h4>Tidak tersambung</h4><p>Server tidak menjawab. Periksa koneksi internet, lalu tekan Hitung beban berikutnya lagi.</p>';
@@ -79,7 +113,7 @@
   }
 
   document.addEventListener('submit', (e) => {
-    if (e.target.id === 'form-hitung') { e.preventDefault(); kirim('hitung', ambilSet()); }
+    if (e.target.id === 'form-hitung') { e.preventDefault(); kirim('hitung', ambilSet(), 'hasil'); }
     if (e.target.id === 'form-latihan' && e.submitter?.value === 'simpan') {
       const f = e.target.elements, g = document.getElementById('galat-dialog');
       if (+f.rep_min.value > +f.rep_maks.value) {
@@ -96,7 +130,7 @@
       e.preventDefault();
       state.aktif = latihan.dataset.latihan; simpan();
       history.replaceState(null, '', `?latihan=${encodeURIComponent(state.aktif)}#coba`);
-      kirim('tampil');
+      kirim('tampil', undefined, 'ganti');
       return;
     }
     const tombol = e.target.closest('[data-aksi]');
@@ -127,8 +161,7 @@
       case 'atur-ulang':
         if (!confirm('Hapus semua catatanmu di browser ini dan kembali ke data contoh?')) return;
         state = { aktif: 'bench', latihan: salin(contoh) }; simpan();
-        document.querySelector('.diagram')?.setAttribute('data-aksi-aktif', 'naik');
-        kirim('tampil');
+        kirim('tampil', undefined, 'ganti');
         break;
       case 'tambah-latihan':
         document.getElementById('form-latihan').reset();
@@ -146,8 +179,34 @@
     while (state.latihan.some((l) => l.id === id)) id = `${dasar}-${n++}`;
     state.latihan.push({ id, nama: f.nama.value.trim(), kelompok: f.kelompok.value, rep_min: +f.rep_min.value, rep_maks: +f.rep_maks.value, riwayat: [] });
     state.aktif = id; simpan();
-    kirim('tampil');
+    kirim('tampil', undefined, 'ganti');
   });
+
+  // Pratinjau hero diputar ulang saat disorot, setelah putaran sebelumnya selesai.
+  document.querySelector('.bingkai')?.addEventListener('mouseenter', (e) => {
+    const anim = e.currentTarget.getAnimations({ subtree: true }).filter((a) => a.animationName?.startsWith('p-'));
+    if (anim.every((a) => a.playState === 'finished')) anim.forEach((a) => { a.currentTime = 0; a.play(); });
+  });
+
+  // Cuplikan berulang (kartu masalah, grafik mini): main dari awal saat terlihat, jeda di luar layar, ulang saat disorot.
+  const ulangi = (el) => el.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; a.play(); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? ulangi(e.target) : e.target.getAnimations({ subtree: true }).forEach((a) => a.pause()))), { threshold: 0.4 });
+    document.querySelectorAll('[data-loop]').forEach((el) => io.observe(el));
+    // Wordmark footer: huruf naik satu per satu, sekali.
+    const wm = document.querySelector('.wordmark');
+    if (wm && gerakHalus()) {
+      wm.setAttribute('data-muncul', '');
+      const iw = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wm.classList.add('tampak'); iw.disconnect(); } }, { threshold: 0.5 });
+      iw.observe(wm);
+    }
+  }
+  document.querySelectorAll('.kartu-masalah > li, .kartu-jalur').forEach((k) => k.addEventListener('mouseenter', () => { const l = k.querySelector('[data-loop]'); if (l) ulangi(l); }));
+
+  // Navbar menempel dengan latar buram setelah halaman digulir.
+  const nav = document.querySelector('.nav');
+  const cekNav = () => nav.classList.toggle('nav-gulir', scrollY > 24);
+  addEventListener('scroll', cekNav, { passive: true }); cekNav();
 
   const menu = document.querySelector('.tombol-menu');
   menu?.addEventListener('click', () => {

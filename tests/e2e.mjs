@@ -44,7 +44,7 @@ try {
   // 4. Pindah ke Deadlift -> aturan turun, diagram ikut menyala di jalur turun
   await js(`document.querySelector('a[data-latihan="deadlift"]').click();`);
   await sampai(`document.querySelector('#alat h3')?.textContent==='Deadlift'`);
-  assert.equal(await js(`return document.querySelector('#alat .angka .nilai').textContent`), '97,5');
+  await sampai(`document.querySelector('#alat .angka .nilai').textContent==='97,5'`); // angka bergulir dulu
   assert.equal(await js(`return document.querySelector('.diagram').dataset.aksiAktif`), 'turun');
   // 5. Tambah set lalu muat ulang -> latihan aktif & riwayat bertahan
   await js(`document.querySelector('#alat [data-aksi="tambah-set"]').click();`);

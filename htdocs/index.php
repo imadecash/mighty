@@ -29,12 +29,18 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
   <meta property="og:title" content="Mighty, hitung beban gym sesi berikutnya">
   <meta property="og:description" content="Catat set gym, tahu beban sesi depan. Tanpa daftar akun, data contoh sudah terisi.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mighty.infinityfreeapp.com/">
+  <meta property="og:image" content="https://mighty.infinityfreeapp.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mighty: catat set gym, tahu beban sesi depan">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A7F57'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <script src="assets/js/app.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <script src="assets/js/app.js?v=3" defer></script>
   <script type="module">import fx from './assets/effects/fx.js'; fx.mountAll(document);</script>
 </head>
 <body>
@@ -44,6 +50,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 <header class="nav wrap">
   <a class="logo" href="#atas" translate="no">Mighty</a>
   <nav aria-label="Utama" class="tautan-nav" id="menu">
+    <a href="#masalah">Masalahnya</a>
     <a href="#coba">Coba aplikasi</a>
     <a href="#cara">Cara hitung</a>
     <a href="#tentang">Tentang tugas</a>
@@ -76,13 +83,56 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
             </div>
             <div class="hasil-pratinjau">
               <p class="label">Sesi berikutnya</p>
-              <p class="angka"><span class="nilai">62,5</span> <span class="unit">kg</span></p>
+              <p class="angka"><span class="nilai"><span class="lama">60</span><span class="baru">62,5</span></span> <span class="unit">kg</span></p>
               <p class="tren tren-naik"><?= ikon('up') ?>Naik 2,5 kg dari sesi lalu</p>
               <?= render_barbel(susunan_piring(62.5)) ?>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="seksi masalah" id="masalah" aria-labelledby="judul-masalah">
+    <div class="wrap">
+      <div class="kepala-seksi">
+        <h2 id="judul-masalah">Latihan rutin, tapi beban sesi depan masih ditebak</h2>
+        <p>Untuk kamu yang latihan beban dua sampai empat kali seminggu tanpa pelatih pribadi. Yang dibutuhkan cuma satu: tahu beban sesi berikutnya tanpa menghitung sendiri di sela istirahat.</p>
+      </div>
+      <ul class="kartu-masalah">
+        <li>
+          <div class="cuplikan cuplikan-catatan" aria-hidden="true" data-loop>
+            <p class="label">Catatan, Selasa</p>
+            <p>Bench <s>57,5</s> <span class="koreksi">60 kg?</span></p>
+            <p>8, 8, 7… atau 8, 7, 7?</p>
+            <p class="redup">Squat: lupa dicatat</p>
+          </div>
+          <h3>Beban minggu lalu terlupa</h3>
+          <p>Catatan tercecer di aplikasi notes, jadi beban hari ini ditebak dari ingatan.</p>
+        </li>
+        <li>
+          <div class="cuplikan cuplikan-ragu" aria-hidden="true" data-loop>
+            <p class="label">Bench Press, 60 kg</p>
+            <div class="rep-batang">
+              <span class="pita-target">Target 6 sampai 8</span>
+              <span style="--r:8"><b>8</b></span><span style="--r:8"><b>8</b></span><span style="--r:7"><b>7</b></span>
+            </div>
+            <p class="tanya">Naik sekarang, atau tunggu sesi depan?</p>
+          </div>
+          <h3>Tidak yakin kapan harus naik</h3>
+          <p>Naik terlalu cepat merusak teknik. Terlalu lama, progres mandek berminggu-minggu.</p>
+        </li>
+        <li>
+          <div class="cuplikan cuplikan-piring" aria-hidden="true" data-loop>
+            <p class="label">Target 62,5 kg</p>
+            <p class="rumus">62,5 − 20 = 42,5</p>
+            <p class="rumus">42,5 ÷ 2 = <b>21,25</b> per sisi</p>
+            <p class="tanya">20 + 1,25? Atau 15 + 5 + 1,25?</p>
+          </div>
+          <h3>Hitung piring di depan rak</h3>
+          <p>Total beban harus dipecah per sisi barbel, padahal jeda istirahat cuma dua menit.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -105,57 +155,74 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
         <h2 id="judul-cara">Satu aturan double progression, tiga kemungkinan hasil</h2>
         <p>Mighty membandingkan repetisi hari ini dengan rentang target latihanmu, lalu memilih satu dari tiga jalur.</p>
       </div>
-      <div class="diagram" data-aksi-aktif="naik">
-        <div class="simpul">
-          <span class="ikon-kotak"><?= ikon('note') ?></span>
-          <h3>Set hari ini</h3>
-          <p>Bench Press 60 kg dengan 8, 8, 8 repetisi</p>
-        </div>
-        <div class="garis-alir" aria-hidden="true"><i></i></div>
-        <div class="simpul aturan">
+      <div class="diagram bento" data-aksi-aktif="naik">
+        <div class="kartu-aturan">
           <span class="ikon-kotak"><?= ikon('scale') ?></span>
           <h3>Cek rentang 6 sampai 8</h3>
-          <p>Semua set di batas atas? Ada yang di bawah batas bawah dua sesi berturut-turut?</p>
+          <p>Mighty membaca repetisi tiap set hari ini, lalu memilih satu dari tiga jalur.</p>
+          <div class="skala" aria-hidden="true">
+            <span class="skala-pita"></span>
+            <span class="skala-set"><i></i><i></i><i></i></span>
+            <?php for ($r = 4; $r <= 10; $r++): ?><span class="skala-angka" style="--r:<?= $r ?>"><?= $r ?></span><?php endfor; ?>
+          </div>
+          <p class="contoh">Bench Press hari ini: 60 kg dengan 8, 8, 8 repetisi</p>
         </div>
-        <div class="cabang" aria-hidden="true"><i></i></div>
-        <ul class="jalur">
-          <li data-jalur="naik"><h3>Naik <span class="lencana">Hasil terakhir</span></h3>
-            <p>Semua set mencapai batas atas: tambah 2,5 kg untuk tubuh atas, 5 kg untuk tubuh bawah.</p>
-            <p class="contoh">60 kg dengan 8, 8, 8 jadi 62,5 kg</p></li>
-          <li data-jalur="tetap"><h3>Tetap <span class="lencana">Hasil terakhir</span></h3>
-            <p>Belum semua set mencapai batas atas: beban sama, kejar satu repetisi lagi.</p>
-            <p class="contoh">60 kg dengan 8, 8, 7 tetap 60 kg</p></li>
-          <li data-jalur="turun"><h3>Turun <span class="lencana">Hasil terakhir</span></h3>
-            <p>Dua sesi berturut-turut ada set di bawah batas bawah: kurangi sekitar 10% supaya pulih.</p>
-            <p class="contoh">60 kg dengan 5, 5, 4 dua kali jadi 52,5 kg</p></li>
-        </ul>
+        <?php
+        $jalur = [
+            'naik' => ['Naik', 'Semua set mencapai batas atas: tambah 2,5 kg untuk tubuh atas, 5 kg untuk tubuh bawah.', '60 kg dengan 8, 8, 8 jadi 62,5 kg', [60, 60, 60, 62.5]],
+            'tetap' => ['Tetap', 'Belum semua set mencapai batas atas: beban sama, kejar satu repetisi lagi.', '60 kg dengan 8, 8, 7 tetap 60 kg', [57.5, 60, 60, 60]],
+            'turun' => ['Turun', 'Dua sesi berturut-turut ada set di bawah batas bawah: kurangi sekitar 10% supaya pulih.', '60 kg dengan 5, 5, 4 dua kali jadi 52,5 kg', [60, 60, 60, 52.5]],
+        ];
+        foreach ($jalur as $k => [$judul, $aturan, $contohJalur, $beban]): ?>
+          <div class="kartu-jalur" data-jalur="<?= $k ?>">
+            <h3><?= $judul ?> <span class="lencana">Hasil terakhir</span></h3>
+            <p><?= $aturan ?></p>
+            <div class="mini" aria-hidden="true" data-loop>
+              <?php foreach ($beban as $i => $kg): ?>
+                <span<?= $i === 3 ? ' class="depan"' : '' ?> style="--t:<?= ($kg - 50) / 15 ?>;--t0:<?= ($beban[2] - 50) / 15 ?>"><b><?= e(format_kg($kg)) ?></b><i></i><small><?= $i === 3 ? 'Depan' : 'Sesi ' . ($i + 1) ?></small></span>
+              <?php endforeach; ?>
+            </div>
+            <p class="contoh"><?= $contohJalur ?></p>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
 
   <section class="seksi penutup" id="tentang" aria-labelledby="judul-penutup">
-    <div class="wrap ajakan">
-      <h2 id="judul-penutup">Sesi berikutnya dimulai dari catatan hari ini</h2>
-      <p>Tanpa akun dan tanpa unduhan. Data tersimpan di browser yang kamu pakai.</p>
-      <a class="tombol utama" href="#coba">Hitung beban saya</a>
+    <div class="wrap">
+      <p class="pengantar">Tanpa akun dan tanpa unduhan. Data tersimpan di browser yang kamu pakai.</p>
+      <div class="baris-ajakan">
+        <h2 id="judul-penutup">Sesi berikutnya dimulai dari catatan hari ini</h2>
+        <a class="ajakan-besar" href="#coba">Hitung beban saya</a>
+      </div>
     </div>
     <div class="footer wrap" role="contentinfo">
-      <div class="footer-atas">
-        <div>
-          <p class="logo" translate="no">Mighty</p>
+      <div class="footer-grid">
+        <div class="footer-merek">
+          <p>© 2026 <span translate="no">Mighty</span></p>
           <p>Aplikasi web PHP untuk tugas mata kuliah IPPL, semester 5.</p>
+          <?php if (REPO_URL): ?><a class="tombol-kotak" href="<?= e(REPO_URL) ?>">Kode di GitHub <?= ikon('github') ?></a><?php endif; ?>
         </div>
         <nav aria-label="Footer" class="footer-kolom">
-          <div><p class="label">Aplikasi</p><a href="#coba">Coba aplikasi</a><a href="#cara">Cara hitung</a></div>
-          <?php if (REPO_URL || CHAT_URL): ?>
-            <div><p class="label">Proyek</p>
-              <?php if (REPO_URL): ?><a href="<?= e(REPO_URL) ?>"><?= ikon('github') ?>Kode di GitHub</a><?php endif; ?>
-              <?php if (CHAT_URL): ?><a href="<?= e(CHAT_URL) ?>">Riwayat sesi chat</a><?php endif; ?>
-            </div>
-          <?php endif; ?>
+          <p class="label">Aplikasi</p>
+          <a href="#masalah">Masalahnya</a><a href="#coba">Coba aplikasi</a><a href="#cara">Cara hitung</a>
         </nav>
+        <div class="footer-kolom">
+          <p class="label">Proyek</p>
+          <?php if (REPO_URL): ?><a href="<?= e(REPO_URL) ?>#cara-menjalankan">Cara menjalankan</a>
+            <a href="<?= e(REPO_URL) ?>/blob/main/tests/progresi_test.php">Tes aturan hitung</a><?php endif; ?>
+          <?php if (CHAT_URL): ?><a href="<?= e(CHAT_URL) ?>">Riwayat sesi chat</a><?php endif; ?>
+        </div>
+        <div class="footer-kolom">
+          <p class="label">Aturan bawaan</p>
+          <p>Naik 2,5 kg tubuh atas, 5 kg tubuh bawah</p>
+          <p>Turun sekitar 10% setelah dua sesi di bawah target</p>
+          <p>Batang 20 kg, piring standar 25 sampai 1,25 kg</p>
+        </div>
       </div>
       <p class="kredit">Font Red Hat oleh Red Hat, lisensi SIL Open Font License. Ikon Lucide, lisensi ISC.</p>
+      <p class="wordmark" aria-hidden="true" translate="no"><?php foreach (str_split('MIGHTY') as $i => $h): ?><span style="--i:<?= $i ?>"><?= $h ?></span><?php endforeach; ?></p>
     </div>
   </section>
 </main>
