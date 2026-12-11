@@ -39,7 +39,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
   <script src="assets/js/app.js?v=3" defer></script>
   <script type="module">import fx from './assets/effects/fx.js'; fx.mountAll(document);</script>
 </head>

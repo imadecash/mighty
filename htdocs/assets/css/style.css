@@ -59,7 +59,7 @@ section[id] { scroll-margin-top: 0; }
 .tautan-nav { display: flex; gap: 36px; font-size: 15px; font-weight: 500; }
 .tautan-nav a { padding: 12px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size .2s; }
 .tautan-nav a:hover { background-size: 100% 1px; }
-.tombol-menu { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; align-items: center; justify-content: center; font-size: 20px; }
+.tombol-menu { display: none; width: 44px; height: 44px; background: var(--bg); border: 1px solid #3a3b3f; border-radius: 50%; align-items: center; justify-content: center; font-size: 20px; }
 
 /* Hero */
 .hero { min-height: calc(100svh - 72px); display: flex; flex-direction: column; }
@@ -157,7 +157,8 @@ section[id] { scroll-margin-top: 0; }
 .barbel i { display: block; flex: none; border-radius: 3px; }
 .barbel .ujung { width: 26px; height: 10px; background: var(--batang); border-radius: 2px; }
 .barbel .kerah { width: 8px; height: 22px; background: var(--w-ink); border-radius: 2px; }
-.barbel .batang { flex: 1; height: 6px; background: var(--batang); border-radius: 0; }
+.barbel .batang { flex: 1; min-width: 32px; height: 6px; background: var(--batang); border-radius: 0; }
+.barbel .piring { flex-shrink: 1; min-width: 3px; }
 .piring { width: 18px; height: 84px; max-height: 100%; }
 .p25 { --c: var(--p25); } .p20 { --c: var(--p20); } .p15 { --c: var(--p15); } .p10 { --c: var(--p10); } .p5 { --c: var(--p5); }
 .p2-5, .p1-25 { --c: var(--pkecil); }
@@ -172,7 +173,7 @@ section[id] { scroll-margin-top: 0; }
 .titik.p5 { box-shadow: inset 0 0 0 1px #b8bab4; }
 
 .grafik { margin: 4px 0 0; }
-.grafik ol { list-style: none; margin: 10px 0 0; padding: 0; display: flex; justify-content: space-between; align-items: flex-end; height: 132px; }
+.grafik ol { list-style: none; margin: 10px 0 0; padding: 0; display: flex; justify-content: space-between; align-items: flex-end; }
 .grafik li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--w-muted); font-variant-numeric: tabular-nums; }
 .grafik li i { width: 30px; border-radius: 4px; background: #d3d3cf; }
 .grafik .l { font-size: 11px; }
@@ -348,8 +349,9 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 
 /* Satu seksi per layar di 1440x900 (pemeriksa layout design-taste-frontend) */
 .nav { position: fixed; top: 0; left: 0; right: 0; }
-.nav::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: rgb(20 21 23 / .78); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .25s; }
+.nav::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: rgb(20 21 23 / .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .25s; }
 .nav-gulir::before, .menu-buka .nav::before { opacity: 1; }
+.menu-buka .nav::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hero { min-height: 100svh; }
 .teks-hero { padding-top: 120px; }
 .seksi { min-height: 100svh; padding-block: 96px 48px; }
@@ -404,8 +406,10 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
   .aksi-hero { flex-direction: column; align-self: stretch; gap: 10px; margin-top: 22px; }
   .aksi-hero .tombol { height: 48px; }
   .hero > .wrap:last-child { margin-top: 24px; }
-  .bingkai { min-height: 340px; border-radius: 20px 20px 0 0; }
-  .pratinjau { top: 24px; width: calc(100% - 32px); border-radius: 14px; }
+  .hero { min-height: 0; }
+  .hero > .wrap:last-child { flex: none; }
+  .bingkai { flex: 1; min-height: 0; border-radius: 20px 20px 0 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+  .pratinjau { position: relative; left: auto; top: auto; translate: none; width: calc(100% - 32px); margin: 24px auto 56px; border-radius: 14px; }
   .bilah { height: 46px; padding: 0 16px; }
   .bilah strong { font-size: 16px; }
   .bilah span, .hasil-pratinjau .legenda { display: none; }
@@ -439,7 +443,6 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
   .barbel { height: 70px; }
   .piring { height: 70px; }
   .piring.p15 { height: 64px; } .piring.p10 { height: 56px; }
-  .grafik ol { height: 110px; }
   .grafik li i { width: 24px; }
 
   .kartu-masalah { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
