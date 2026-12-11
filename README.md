@@ -50,7 +50,16 @@ node tests/e2e.mjs               # interaksi di Chrome headless; server di atas 
 ## Aplikasi online
 
 - Repositori: <https://github.com/imadecash/mighty>
-- Tautan aplikasi: _(diisi setelah deploy ke InfinityFree)_
+- Tautan aplikasi: <http://mighty.infinityfreeapp.com> (hosting gratis InfinityFree; pemuatan pertama bisa beberapa detik)
+
+### Bukti fitur berjalan
+
+Tangkapan layar dari situs online. Bench Press 60 kg dengan 8, 8, 8 repetisi menghasilkan saran 62,5 kg
+beserta susunan piring per sisi. `node tests/e2e.mjs http://mighty.infinityfreeapp.com/` juga lulus terhadap situs online.
+
+| Desktop (1440) | Ponsel (390) |
+|---|---|
+| <img src="docs/bukti-desktop.jpg" alt="Mighty di desktop: alat hitung dengan hasil 62,5 kg" width="560"> | <img src="docs/bukti-ponsel.jpg" alt="Mighty di ponsel: alat hitung dengan hasil 62,5 kg" width="240"> |
 
 ## Struktur
 

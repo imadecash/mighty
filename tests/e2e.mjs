@@ -24,7 +24,8 @@ const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 const sampai = async (expr) => { for (let i = 0; i < 50; i++) { if (await js(`return !!(${expr})`)) return; await jeda(100); } throw new Error('timeout: ' + expr); };
 
 try {
-  await cdp('Page.navigate', { url: URL_APP }); await jeda(1200);
+  await cdp('Page.navigate', { url: URL_APP });
+  await sampai(`localStorage.getItem('mighty:v1')`); // app.js sudah jalan (hosting bisa lambat)
   // 1. Hasil awal dari data contoh
   assert.equal(await js(`return document.querySelector('#alat .angka .nilai').textContent`), '62,5');
   // 2. Hitung dengan repetisi kosong -> galat di set 2, fokus pindah ke isian itu
