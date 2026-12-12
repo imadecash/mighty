@@ -1,0 +1,135 @@
+{
+ "url": "https://mighty.infinityfreeapp.com/",
+ "hasil": [
+  {
+   "id": "B1",
+   "nilai": 0.25,
+   "harap": {
+    "diterima": false
+   },
+   "isian": [
+    "0.25 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": false,
+    "pesan": "Isi beban set 1 antara 0,5 dan 500 kg.",
+    "beban": null,
+    "alasan": null
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B1.png",
+   "waktu": "2026-12-12T13:46:28.691Z"
+  },
+  {
+   "id": "B2",
+   "nilai": 0.5,
+   "harap": {
+    "diterima": true,
+    "beban": "62,5"
+   },
+   "isian": [
+    "0.5 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": true,
+    "pesan": null,
+    "beban": "62,5",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B2.png",
+   "waktu": "2026-12-12T13:46:30.196Z"
+  },
+  {
+   "id": "B3",
+   "nilai": 0.75,
+   "harap": {
+    "diterima": true,
+    "beban": "62,5"
+   },
+   "isian": [
+    "0.75 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": true,
+    "pesan": null,
+    "beban": "62,5",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B3.png",
+   "waktu": "2026-12-12T13:46:31.077Z"
+  },
+  {
+   "id": "B4",
+   "nilai": 499.75,
+   "harap": {
+    "diterima": true,
+    "beban": "502,25"
+   },
+   "isian": [
+    "499.75 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": true,
+    "pesan": null,
+    "beban": "502,25",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B4.png",
+   "waktu": "2026-12-12T13:46:31.953Z"
+  },
+  {
+   "id": "B5",
+   "nilai": 500,
+   "harap": {
+    "diterima": true,
+    "beban": "502,5"
+   },
+   "isian": [
+    "500 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": true,
+    "pesan": null,
+    "beban": "502,5",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B5.png",
+   "waktu": "2026-12-12T13:46:33.057Z"
+  },
+  {
+   "id": "B6",
+   "nilai": 500.25,
+   "harap": {
+    "diterima": false
+   },
+   "isian": [
+    "500.25 × 8",
+    "60 × 8",
+    "60 × 8"
+   ],
+   "aktual": {
+    "diterima": false,
+    "pesan": "Isi beban set 1 antara 0,5 dan 500 kg.",
+    "beban": null,
+    "alasan": null
+   },
+   "lulus": true,
+   "bukti": "docs\\uts\\sesudah\\B6.png",
+   "waktu": "2026-12-12T13:46:34.061Z"
+  }
+ ]
+}

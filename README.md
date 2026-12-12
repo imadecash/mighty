@@ -45,6 +45,7 @@ Lalu buka <http://127.0.0.1:8000>.
 ```bash
 php tests/progresi_test.php      # logika perhitungan dan piring (tanpa browser)
 node tests/e2e.mjs               # interaksi di Chrome headless; server di atas harus berjalan (Node 22+, Chrome)
+node tests/bva-beban.mjs [url] [folder]   # uji nilai batas beban per set 0,5-500 kg lewat antarmuka, simpan tangkapan layar
 ```
 
 ## Aplikasi online

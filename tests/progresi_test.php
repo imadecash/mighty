@@ -28,6 +28,10 @@ assert(hitung_sesi_berikutnya($atas, $set(20, 3), $set(20, 3))['beban'] === 20.0
 // Piring
 assert(susunan_piring(20)['per_sisi'] === []);
 
+// Batas beban per set 0,5 sampai 500 kg (kasus BVA B1-B6)
+foreach ([0.5, 0.75, 499.75, 500] as $b) assert(validasi_masukan($atas, $set($b, 8)) === []);
+foreach ([0.25, 500.25] as $b) assert(isset(validasi_masukan($atas, $set($b, 8))['set.0.beban']));
+
 // Kalkulator piring: total 20 sampai 500 kg
 assert(validasi_total('20') === null && validasi_total('500') === null);
 assert(validasi_total('19.75') !== null && validasi_total('500.25') !== null && validasi_total('') !== null && validasi_total('abc') !== null);

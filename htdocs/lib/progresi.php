@@ -29,7 +29,7 @@ function validasi_masukan(array $latihan, array $set): array
         $n = $i + 1;
         $beban = $s['beban'] ?? null;
         $rep = $s['rep'] ?? null;
-        if (!is_numeric($beban) || $beban <= 0 || $beban > 500) {
+        if (!is_numeric($beban) || $beban < 0.5 || $beban > 500) {
             $galat["set.$i.beban"] = "Isi beban set $n antara 0,5 dan 500 kg.";
         }
         if ($rep === null || $rep === '') {
