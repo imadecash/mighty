@@ -10,7 +10,7 @@ Satu aplikasi yang dikembangkan bertahap. Kode tiap versi dikunci dengan tag Git
 |---|---|---|---|
 | Tugas: Buat satu fitur utama | [tag `tugas`](https://github.com/imadecash/mighty/tree/tugas) | <https://mighty.infinityfreeapp.com/tugas/> | [sesi-claude-code.md](https://github.com/imadecash/mighty/blob/tugas/chat/sesi-claude-code.md) |
 | UTS: Black-Box Testing dengan Analisis Nilai Batas | [tag `uts`](https://github.com/imadecash/mighty/tree/uts) | <https://mighty.infinityfreeapp.com/uts/> | [sesi-uts.md](https://github.com/imadecash/mighty/blob/uts/chat/sesi-uts.md) |
-| UAS: White-Box Testing dengan Basis Path Testing | [`main`](https://github.com/imadecash/mighty) (tag `uas` setelah dikumpulkan) | <https://mighty.infinityfreeapp.com> | `chat/sesi-uas.md` (menyusul) |
+| UAS: White-Box Testing dengan Basis Path Testing | [tag `uas`](https://github.com/imadecash/mighty/tree/uas) | <https://mighty.infinityfreeapp.com> | [sesi-uas.md](https://github.com/imadecash/mighty/blob/uas/chat/sesi-uas.md) |
 
 Perubahan UTS: fitur Riwayat sesi dan Kalkulator piring, uji BVA beban per set (`tests/bva-beban.mjs`,
 bukti di [`docs/uts`](docs/uts)), dan perbaikan batas bawah beban 0,5 kg yang ditemukan uji tersebut.
