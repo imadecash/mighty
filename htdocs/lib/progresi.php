@@ -99,6 +99,12 @@ function susunan_piring(float $total): array
     return ['per_sisi' => $piring, 'sisa_per_sisi' => $sisi / 100];
 }
 
+/** Kalkulator piring: total beban dari batang kosong (20 kg) sampai 500 kg. Null = valid. */
+function validasi_total(mixed $total): ?string
+{
+    return is_numeric($total) && $total >= BATANG_KG && $total <= 500 ? null : 'Isi total beban antara 20 dan 500 kg. 20 kg berarti batang kosong.';
+}
+
 function format_kg(float $kg): string
 {
     return str_replace('.', ',', (string) round($kg, 2));

@@ -55,7 +55,20 @@ try {
   await js(`document.querySelector('[data-aksi="tambah-latihan"]').click(); const f=document.getElementById('form-latihan'); f.nama.value='Front Squat'; f.kelompok.value='bawah'; f.querySelector('[value=simpan]').click();`);
   await sampai(`document.querySelector('#alat h3')?.textContent==='Front Squat'`);
   assert.equal(await js(`return document.querySelector('#hasil h4').textContent`), 'Belum ada saran');
-  // 7. Ponsel 390: tanpa geser horizontal, menu terbuka lalu tertutup saat tautan dipilih
+  // 7. Riwayat: pilih Bench (6 sesi contoh + hari ini), hapus sesi terbaru -> 6 sesi, tersimpan
+  await js(`document.querySelector('#riwayat-isi a[data-latihan="bench"]').click();`);
+  await sampai(`document.querySelector('#riwayat-isi h3')?.textContent==='Bench Press'`);
+  assert.equal(await js(`return document.querySelectorAll('.tabel-riwayat tbody tr').length`), 7);
+  await js(`window.confirm=()=>true; document.querySelector('.tabel-riwayat [data-aksi="hapus-sesi"]').click();`);
+  await sampai(`document.querySelectorAll('.tabel-riwayat tbody tr').length===6`);
+  assert.equal(await js(`return JSON.parse(localStorage.getItem('mighty:v1')).latihan[0].riwayat.length`), 6);
+  // 8. Kalkulator piring: 19,75 kg ditolak, tombol cepat 100 kg -> 40 kg per sisi (25 + 15)
+  await js(`document.querySelector('#form-piring input[name=total]').value='19.75'; document.querySelector('#form-piring .tombol.utama').click();`);
+  await sampai(`document.querySelector('#galat-piring')`);
+  await js(`document.querySelector('#form-piring .contoh-cepat button[value="100"]').click();`);
+  await sampai(`document.querySelector('#kalkulator .angka .nilai')?.textContent==='40'`);
+  assert.match(await js(`return document.querySelector('#kalkulator .barbel').getAttribute('aria-label')`), /25 kg, 15 kg/);
+  // 9. Ponsel 390: tanpa geser horizontal, menu terbuka lalu tertutup saat tautan dipilih
   await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }); await jeda(400);
   assert.equal(await js(`return document.documentElement.scrollWidth`), 390);
   await js(`document.querySelector('.tombol-menu').click();`);

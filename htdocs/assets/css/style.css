@@ -358,6 +358,28 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .coba { padding-bottom: 32px; }
 .penutup { display: flex; flex-direction: column; min-height: 100svh; padding-bottom: 0; overflow: hidden; }
 
+/* Riwayat sesi dan kalkulator piring */
+.alat-riwayat { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 520px; }
+.isi-riwayat { padding: 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tabel-riwayat { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tabel-riwayat th { text-align: left; font-size: 13px; font-weight: 600; color: var(--w-muted); padding: 0 16px 10px 0; border-bottom: 1px solid var(--w-line); }
+.tabel-riwayat td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--w-line); }
+.tabel-riwayat td:last-child, .tabel-riwayat th:last-child { padding-right: 0; width: 36px; }
+.tabel-riwayat .kanan, .tabel-riwayat th:nth-child(3), .tabel-riwayat th:nth-child(4) { text-align: right; white-space: nowrap; }
+.tabel-riwayat tbody tr:first-child td:nth-child(3) { color: var(--acc); font-weight: 600; }
+.kecil-teks { font-size: 13px; }
+.alat-piring { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); min-height: 440px; }
+.alat-piring .catatan { justify-content: center; }
+.alat-piring .isian { width: 100%; max-width: 320px; height: 56px; }
+.alat-piring .isian input { font-size: 24px; }
+.alat-piring .hasil { justify-content: center; }
+.contoh-cepat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.contoh-cepat .label { margin-right: 4px; }
+.contoh-cepat button { height: 36px; padding: 0 14px; border: 1px solid var(--w-line); border-radius: 999px; font-size: 14px; font-weight: 500; background: #fff; transition: border-color .15s; }
+.contoh-cepat button:hover { border-color: var(--acc); }
+.contoh-cepat button:active { transform: translateY(1px); }
+.alat-piring .angka .unit { font-size: 24px; }
+
 /* Tablet: alat dua kolom, diagram vertikal */
 @media (max-width: 1100px) {
   .alat { grid-template-columns: 220px minmax(0, 1fr); }
@@ -377,7 +399,8 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
   .menu-buka { overflow: hidden; }
   .menu-buka .tautan-nav { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 72px 0 0; padding: 16px var(--gutter); background: var(--bg); font: 500 28px var(--f-d); z-index: 30; }
   .menu-buka .tautan-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); background: none; }
-  .alat { grid-template-columns: 1fr; }
+  .alat, .alat-riwayat, .alat-piring { grid-template-columns: 1fr; }
+  .isi-riwayat { padding: 24px 16px; }
   .kepala-baris { flex-direction: column; align-items: flex-start; }
   .isi-pratinjau { grid-template-columns: 1fr; }
   .set-pratinjau { display: none; }
@@ -396,6 +419,9 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 
 /* Ponsel: sesuai halaman Mobile di Figma (390) */
 @media (max-width: 600px) {
+  .tabel-riwayat { font-size: 14px; }
+  .tabel-riwayat th:nth-child(3), .tabel-riwayat td:nth-child(3), .kolom-acuan { display: none; }
+  .alat-piring .angka .nilai { font-size: 72px; }
   :root { --gutter: 24px; }
   .nav { height: 64px; }
   .menu-buka .tautan-nav { inset: 64px 0 0; }

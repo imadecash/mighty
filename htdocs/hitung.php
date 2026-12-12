@@ -1,6 +1,6 @@
 <?php
-// Endpoint JSON untuk alat. POST {aksi:'hitung'|'tampil', aktif, latihan:[...], set:[{beban,rep}], hari_ini:'YYYY-MM-DD'}
-// Balasan: {html, hasil|null, galat|null}. Data latihan disimpan di browser pengguna (localStorage).
+// Endpoint JSON untuk alat. POST {aksi:'hitung'|'tampil'|'piring' (+ total), aktif, latihan:[...], set:[{beban,rep}], hari_ini:'YYYY-MM-DD'}
+// Balasan: {html, riwayat, hasil|null, galat|null}; aksi piring: {html}. Data latihan disimpan di browser pengguna (localStorage).
 declare(strict_types=1);
 require __DIR__ . '/lib/tampilan.php';
 
@@ -24,6 +24,11 @@ if (!is_array($data)) {
     balas(400, ['galat' => ['umum' => 'Data tidak terbaca. Muat ulang halaman lalu coba lagi.']]);
 }
 
+if (($data['aksi'] ?? '') === 'piring') {
+    $total = is_scalar($data['total'] ?? null) ? (string) $data['total'] : '';
+    balas(validasi_total($total) ? 422 : 200, ['html' => render_kalkulator($total)]);
+}
+
 $semua = bersihkan_latihan($data['latihan'] ?? []);
 $aktif = (string) ($data['aktif'] ?? '');
 $hariIni = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($data['hari_ini'] ?? '')) ? $data['hari_ini'] : date('Y-m-d');
@@ -36,6 +41,7 @@ $latihan = current(array_filter($semua, fn($l) => $l['id'] === $aktif)) ?: null;
 $info = $latihan ? siapkan_alat($latihan, $set, $hariIni) : ['hasil' => null, 'galat' => []];
 balas($info['galat'] ? 422 : 200, [
     'html' => render_alat($semua, $aktif, $set, $hariIni),
+    'riwayat' => render_riwayat($semua, $aktif),
     'hasil' => $info['hasil'],
     'galat' => $info['galat'] ?: null,
 ]);

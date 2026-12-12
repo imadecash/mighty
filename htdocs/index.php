@@ -14,6 +14,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && is_array($_POST['set'] ?? n
     $setKiriman = array_values(array_filter(array_slice($_POST['set'], 0, 21), 'is_array')); // jalur tanpa JavaScript
 }
 $alat = render_alat($contoh, $aktif, $setKiriman, $hariIni);
+$riwayat = render_riwayat($contoh, $aktif);
+$kalkulator = render_kalkulator(isset($_GET['total']) && is_string($_GET['total']) ? $_GET['total'] : '62.5');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 ?>
@@ -39,8 +41,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
-  <script src="assets/js/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <script src="assets/js/app.js?v=4" defer></script>
   <script type="module">import fx from './assets/effects/fx.js'; fx.mountAll(document);</script>
 </head>
 <body>
@@ -52,6 +54,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
   <nav aria-label="Utama" class="tautan-nav" id="menu">
     <a href="#masalah">Masalahnya</a>
     <a href="#coba">Coba aplikasi</a>
+    <a href="#riwayat">Riwayat</a>
+    <a href="#piring">Kalkulator piring</a>
     <a href="#cara">Cara hitung</a>
     <a href="#tentang">Tentang tugas</a>
   </nav>
@@ -149,6 +153,26 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
     </div>
   </section>
 
+  <section class="seksi riwayat" id="riwayat" aria-labelledby="judul-riwayat">
+    <div class="wrap">
+      <div class="kepala-seksi kepala-baris">
+        <div><h2 id="judul-riwayat">Riwayat sesi, lengkap dengan beban dan volume</h2>
+        <p>Setiap hitungan tersimpan sebagai satu sesi. Lihat perkembangan tiap latihan, atau hapus sesi yang salah catat.</p></div>
+      </div>
+      <div class="jendela alat-riwayat" id="riwayat-isi"><?= $riwayat ?></div>
+    </div>
+  </section>
+
+  <section class="seksi piring-seksi" id="piring" aria-labelledby="judul-piring">
+    <div class="wrap">
+      <div class="kepala-seksi kepala-baris">
+        <div><h2 id="judul-piring">Kalkulator piring untuk beban berapa pun</h2>
+        <p>Mau pemanasan di 47,5 kg atau mencoba beban baru? Isi total beban, langsung terlihat piring yang dipasang di tiap sisi.</p></div>
+      </div>
+      <div class="jendela alat-piring" id="kalkulator"><?= $kalkulator ?></div>
+    </div>
+  </section>
+
   <section class="seksi cara" id="cara" aria-labelledby="judul-cara">
     <div class="wrap">
       <div class="kepala-seksi">
@@ -206,7 +230,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
         </div>
         <nav aria-label="Footer" class="footer-kolom">
           <p class="label">Aplikasi</p>
-          <a href="#masalah">Masalahnya</a><a href="#coba">Coba aplikasi</a><a href="#cara">Cara hitung</a>
+          <a href="#coba">Coba aplikasi</a><a href="#riwayat">Riwayat sesi</a><a href="#piring">Kalkulator piring</a><a href="#cara">Cara hitung</a>
         </nav>
         <div class="footer-kolom">
           <p class="label">Proyek</p>

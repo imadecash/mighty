@@ -65,6 +65,7 @@
       if (!j.html) throw new Error('tanpa html');
       alat.classList.remove('animasi-hasil', 'animasi-ganti', 'memuat');
       alat.innerHTML = j.html;
+      if (j.riwayat) document.getElementById('riwayat-isi').innerHTML = j.riwayat;
       const diagram = document.querySelector('.diagram');
       if (j.hasil && diagram && diagram.dataset.aksiAktif !== j.hasil.aksi) {
         diagram.dataset.aksiAktif = j.hasil.aksi;
@@ -101,6 +102,21 @@
     }
   }
 
+  // Kalkulator piring: tidak memakai data latihan, cukup total beban.
+  async function hitungPiring(total) {
+    const kotak = document.getElementById('kalkulator');
+    try {
+      const r = await fetch('hitung.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aksi: 'piring', total }) });
+      kotak.innerHTML = (await r.json()).html;
+      if (gerakHalus()) { kotak.classList.remove('animasi-hasil'); void kotak.offsetWidth; kotak.classList.add('animasi-hasil'); }
+      const salah = kotak.querySelector('[aria-invalid="true"]');
+      if (salah) salah.focus();
+      umum.textContent = salah ? 'Total beban belum valid.' : `Pasang ${kotak.querySelector('.angka .nilai').textContent} kilogram per sisi.`;
+    } catch {
+      umum.textContent = 'Tidak tersambung ke server.';
+    }
+  }
+
   function nomoriUlang() {
     alat.querySelectorAll('[data-set]').forEach((r, i) => {
       r.querySelector('.no-set').textContent = i + 1;
@@ -114,6 +130,7 @@
 
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'form-hitung') { e.preventDefault(); kirim('hitung', ambilSet(), 'hasil'); }
+    if (e.target.id === 'form-piring') { e.preventDefault(); hitungPiring(e.submitter?.name === 'total' ? e.submitter.value : e.target.querySelector('input[name=total]').value); }
     if (e.target.id === 'form-latihan' && e.submitter?.value === 'simpan') {
       const f = e.target.elements, g = document.getElementById('galat-dialog');
       if (+f.rep_min.value > +f.rep_maks.value) {
@@ -129,7 +146,7 @@
     if (latihan) {
       e.preventDefault();
       state.aktif = latihan.dataset.latihan; simpan();
-      history.replaceState(null, '', `?latihan=${encodeURIComponent(state.aktif)}#coba`);
+      history.replaceState(null, '', `?latihan=${encodeURIComponent(state.aktif)}${latihan.hash || '#coba'}`);
       kirim('tampil', undefined, 'ganti');
       return;
     }
@@ -156,6 +173,16 @@
         const r = tombol.closest('[data-set]'), i = rows.indexOf(r);
         r.remove(); nomoriUlang();
         (rows[i + 1] || rows[i - 1]).querySelector('input').focus();
+        break;
+      }
+      case 'hapus-sesi': {
+        const l = aktif(), t = tombol.dataset.tanggal;
+        if (!confirm(`Hapus sesi ${tombol.closest('tr').cells[0].textContent} dari riwayat ${l.nama}?`)) return;
+        l.riwayat = l.riwayat.filter((s) => s.tanggal !== t);
+        if (l.saran_terakhir?.tanggal === t) delete l.saran_terakhir;
+        simpan();
+        kirim('tampil');
+        umum.textContent = 'Sesi dihapus.';
         break;
       }
       case 'atur-ulang':

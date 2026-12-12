@@ -27,6 +27,10 @@ assert(hitung_sesi_berikutnya($atas, $set(20, 3), $set(20, 3))['beban'] === 20.0
 
 // Piring
 assert(susunan_piring(20)['per_sisi'] === []);
+
+// Kalkulator piring: total 20 sampai 500 kg
+assert(validasi_total('20') === null && validasi_total('500') === null);
+assert(validasi_total('19.75') !== null && validasi_total('500.25') !== null && validasi_total('') !== null && validasi_total('abc') !== null);
 assert(susunan_piring(142.5)['per_sisi'] === [25, 25, 10, 1.25]);
 assert(susunan_piring(21)['sisa_per_sisi'] === 0.5);
 

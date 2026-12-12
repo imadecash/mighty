@@ -184,6 +184,91 @@ function render_alat(array $semua, string $aktifId, ?array $setKiriman, string $
     return (string) ob_get_clean();
 }
 
+/** Riwayat sesi latihan aktif, terbaru di atas. Tombol hapus dijalankan app.js (data ada di browser). */
+function render_riwayat(array $semua, string $aktifId): string
+{
+    $latihan = current(array_filter($semua, fn($l) => $l['id'] === $aktifId)) ?: ($semua[0] ?? null);
+    if (!$latihan) {
+        return '<p class="alat-kosong">Belum ada latihan.</p>';
+    }
+    $angka = fn(float $v) => number_format($v, fmod($v, 1) ? 2 : 0, ',', '.');
+    ob_start(); ?>
+    <nav class="daftar-latihan" aria-label="Pilih latihan untuk riwayat">
+      <p class="label">Latihan</p>
+      <ul>
+        <?php foreach ($semua as $l): ?>
+          <li><a href="?latihan=<?= e($l['id']) ?>#riwayat" data-latihan="<?= e($l['id']) ?>"<?= $l['id'] === $latihan['id'] ? ' aria-current="true"' : '' ?>>
+            <span><?= e($l['nama']) ?></span><span class="kecil"><?= count($l['riwayat']) ?> sesi</span></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </nav>
+    <div class="isi-riwayat">
+      <div class="judul-latihan">
+        <h3><?= e($latihan['nama']) ?></h3>
+        <p><?= $latihan['riwayat'] ? count($latihan['riwayat']) . ' sesi tersimpan di browser ini. Hapus sesi yang salah catat agar saran berikutnya tetap tepat.' : 'Belum ada sesi. Sesi tersimpan otomatis setiap kali kamu menekan Hitung beban berikutnya.' ?></p>
+      </div>
+      <?php if ($latihan['riwayat']): ?>
+        <table class="tabel-riwayat">
+          <thead><tr><th scope="col">Tanggal</th><th scope="col">Beban × repetisi</th><th scope="col">Beban acuan</th><th scope="col">Volume</th><th scope="col"><span class="sr">Aksi</span></th></tr></thead>
+          <tbody>
+            <?php foreach (array_reverse($latihan['riwayat']) as $s):
+                $acuan = max(array_map(fn($x) => (float) $x['beban'], $s['set']));
+                $volume = array_sum(array_map(fn($x) => (float) $x['beban'] * (int) $x['rep'], $s['set'])); ?>
+              <tr>
+                <td><?= e(tanggal_panjang($s['tanggal'])) ?></td>
+                <td><?= e(count(array_unique(array_map('floatval', array_column($s['set'], 'beban')))) === 1
+                    ? format_kg($acuan) . ' kg × ' . implode(', ', array_map('intval', array_column($s['set'], 'rep')))
+                    : implode(', ', array_map(fn($x) => format_kg((float) $x['beban']) . ' × ' . (int) $x['rep'], $s['set']))) ?></td>
+                <td class="kanan"><?= e(format_kg($acuan)) ?> kg</td>
+                <td class="kanan"><?= e($angka($volume)) ?> kg</td>
+                <td><button type="button" class="hapus-set" data-aksi="hapus-sesi" data-tanggal="<?= e($s['tanggal']) ?>" aria-label="Hapus sesi <?= e(tanggal_panjang($s['tanggal'])) ?>"><?= ikon('x') ?></button></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+        <p class="redup kecil-teks"><span class="kolom-acuan">Beban acuan adalah beban terbesar di sesi itu. </span>Volume adalah jumlah beban × repetisi semua set.</p>
+      <?php endif; ?>
+    </div>
+    <?php return (string) ob_get_clean();
+}
+
+/** Kalkulator piring: total beban jadi susunan piring per sisi. $total null = belum diisi. */
+function render_kalkulator(?string $total): string
+{
+    $galat = $total === null ? null : validasi_total($total);
+    $piring = $total !== null && !$galat ? susunan_piring((float) $total) : null;
+    ob_start(); ?>
+    <form class="catatan" method="get" action="./#piring" id="form-piring" novalidate>
+      <div class="judul-latihan">
+        <h3>Total beban di barbel</h3>
+        <p>Termasuk batang 20 kg. Piring yang dipakai: 25, 20, 15, 10, 5, 2,5, dan 1,25 kg.</p>
+      </div>
+      <label class="isian<?= $galat ? ' salah' : '' ?>">
+        <span class="sr">Total beban</span>
+        <input name="total" type="number" inputmode="decimal" step="0.25" min="20" max="500" autocomplete="off" placeholder="62,5" value="<?= e($total ?? '') ?>"<?= $galat ? ' aria-invalid="true" aria-describedby="galat-piring"' : '' ?>>
+        <span class="satuan">kg</span>
+      </label>
+      <?php if ($galat): ?><p class="galat" id="galat-piring" role="alert"><?= ikon('alert') ?><?= e($galat) ?></p><?php endif; ?>
+      <button type="submit" class="tombol utama">Hitung piring</button>
+      <div class="contoh-cepat"><span class="label">Coba cepat</span>
+        <?php foreach ([47.5, 80, 100, 142.5] as $kg): ?><button type="submit" name="total" value="<?= $kg ?>"><?= e(format_kg($kg)) ?> kg</button><?php endforeach; ?>
+      </div>
+    </form>
+    <div class="hasil" aria-live="polite">
+      <p class="label">Pasang di tiap sisi</p>
+      <?php if ($piring): ?>
+        <p class="angka"><span class="nilai"><?= e(format_kg(((float) $total - BATANG_KG) / 2)) ?></span> <span class="unit">kg per sisi</span></p>
+        <?= render_barbel($piring) ?>
+        <hr>
+        <p class="alasan"><?= e(format_kg((float) $total)) ?> kg dikurangi batang 20 kg, lalu dibagi dua sisi. Piring dipilih dari yang terberat agar jumlahnya paling sedikit.</p>
+      <?php else: ?>
+        <h4><?= $galat ? 'Belum bisa dihitung' : 'Belum ada hitungan' ?></h4>
+        <p><?= $galat ? 'Perbaiki total beban di kiri, lalu tekan Hitung piring lagi.' : 'Isi total beban, lalu tekan Hitung piring.' ?></p>
+      <?php endif; ?>
+    </div>
+    <?php return (string) ob_get_clean();
+}
+
 function render_barbel(array $piring): string
 {
     $kelas = fn($p) => 'p' . str_replace('.', '-', (string) $p);
