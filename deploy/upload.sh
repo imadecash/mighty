@@ -10,7 +10,10 @@ cd "$(dirname "$0")/.."
 [ -f .env.ftp ] || { echo "Buat file .env.ftp dulu (lihat komentar di deploy/upload.sh)." >&2; exit 1; }
 set -a; . ./.env.ftp; set +a
 : "${FTP_HOST:?}" "${FTP_USER:?}" "${FTP_PASS:?}"
-DIR="${FTP_DIR:-htdocs}"
+# Argumen opsional: folder sumber (default htdocs) dan subfolder tujuan, mis. versi arsip:
+#   bash deploy/upload.sh /tmp/tugas/htdocs tugas   -> ftp://.../htdocs/tugas/
+SRC="${1:-htdocs}"
+DIR="${FTP_DIR:-htdocs}${2:+/$2}"
 
 # Password lewat file netrc sementara, tidak muncul di daftar proses atau log.
 NETRC="$(mktemp)"; trap 'rm -f "$NETRC"' EXIT
@@ -19,8 +22,8 @@ printf 'machine %s login %s password %s\n' "$FTP_HOST" "$FTP_USER" "$FTP_PASS" >
 
 n=0
 while IFS= read -r -d '' f; do
-  rel="${f#htdocs/}"
+  rel="${f#"$SRC"/}"
   curl -sS --fail --ftp-create-dirs --netrc-file "$NETRC" -T "$f" "ftp://$FTP_HOST/$DIR/$rel"
   n=$((n + 1)); echo "  terunggah: $rel"
-done < <(find htdocs -type f -print0)
+done < <(find "$SRC" -type f -print0)
 echo "Selesai: $n file ke ftp://$FTP_HOST/$DIR/"

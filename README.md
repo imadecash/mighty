@@ -2,6 +2,18 @@
 
 Aplikasi web PHP untuk tugas mata kuliah IPPL (semester 5).
 
+## Versi per tugas
+
+Satu aplikasi yang dikembangkan bertahap. Kode tiap versi dikunci dengan tag Git, jadi versi lama tetap bisa dibuka.
+
+| Versi | Kode | Aplikasi online | Sesi chat |
+|---|---|---|---|
+| Tugas: Buat satu fitur utama | [tag `tugas`](https://github.com/imadecash/mighty/tree/tugas) | <https://mighty.infinityfreeapp.com/tugas/> | [sesi-claude-code.md](https://github.com/imadecash/mighty/blob/tugas/chat/sesi-claude-code.md) |
+| UTS: Black-Box Testing dengan Analisis Nilai Batas | [`main`](https://github.com/imadecash/mighty) (tag `uts` setelah dikumpulkan) | <https://mighty.infinityfreeapp.com> | `chat/sesi-uts.md` (menyusul) |
+
+Perubahan UTS: fitur Riwayat sesi dan Kalkulator piring, uji BVA beban per set (`tests/bva-beban.mjs`,
+bukti di [`docs/uts`](docs/uts)), dan perbaikan batas bawah beban 0,5 kg yang ditemukan uji tersebut.
+
 ## Masalah
 
 Orang yang rutin latihan beban di gym (misalnya mahasiswa atau pekerja yang ngegym 2 sampai 4 kali seminggu) sering
