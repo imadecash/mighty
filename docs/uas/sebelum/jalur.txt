@@ -1,0 +1,9 @@
+Berkas: htdocs\lib\progresi.php (versi UTS, CFG 12 simpul)
+P1 Squat 90 kg × 8, 8, 8                       jalur 1-2-3-4-6-12                 hasil naik 95 kg target 6 -> LULUS
+P2 Bench Press 60 kg × 8, 8, 8                 jalur 1-2-3-5-6-12                 hasil naik 62,5 kg target 6 -> LULUS
+P3 Bench Press 60 kg × 8, 8, 7                 jalur 1-2-7-11-12                  hasil tetap 60 kg target 8 -> LULUS
+P4 Latihan baru tanpa riwayat, 40 kg × 8, 8, 5 jalur 1-2-7-8-11-12                hasil tetap 40 kg target 6 -> LULUS
+P5 Bench Press 60 kg × 8, 8, 5                 jalur 1-2-7-8-9-11-12              hasil tetap 60 kg target 6 -> LULUS
+P6 Deadlift 110 kg × 4, 3                      jalur 1-2-7-8-9-10-12              hasil turun 97,5 kg target 4 -> LULUS
+P7 Bench Press 500 kg × 8, 8, 8                jalur 1-2-3-5-6-12                 hasil naik 502,5 kg target 6 -> GAGAL (diharapkan tetap 500 kg target 8)
+1 jalur GAGAL

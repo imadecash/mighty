@@ -1,0 +1,377 @@
+{
+    "berkas": "progresi.php",
+    "diperbaiki": false,
+    "baris_kunci": {
+        "if": 68,
+        "ternary": 69,
+        "cap": null,
+        "naik": 70,
+        "elseif": 72,
+        "turun": 75,
+        "tetap": 78,
+        "akhir": 81,
+        "benar": 49,
+        "salah": 52
+    },
+    "waktu": "2026-12-12T16:40:36+00:00",
+    "hasil": [
+        {
+            "id": "P1",
+            "masukan": "Squat 90 kg × 8, 8, 8",
+            "harap": [
+                "naik",
+                95,
+                6
+            ],
+            "aktual": [
+                "naik",
+                95,
+                6
+            ],
+            "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 5 kg dan repetisi kembali ke 6.",
+            "jalur_harap": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                12
+            ],
+            "baris": [
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                69,
+                70,
+                71,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 0,
+                "false": 0
+            },
+            "lulus": true
+        },
+        {
+            "id": "P2",
+            "masukan": "Bench Press 60 kg × 8, 8, 8",
+            "harap": [
+                "naik",
+                62.5,
+                6
+            ],
+            "aktual": [
+                "naik",
+                62.5,
+                6
+            ],
+            "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6.",
+            "jalur_harap": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                12
+            ],
+            "baris": [
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                69,
+                70,
+                71,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 0,
+                "false": 0
+            },
+            "lulus": true
+        },
+        {
+            "id": "P3",
+            "masukan": "Bench Press 60 kg × 8, 8, 7",
+            "harap": [
+                "tetap",
+                60,
+                8
+            ],
+            "aktual": [
+                "tetap",
+                60,
+                8
+            ],
+            "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit.",
+            "jalur_harap": [
+                1,
+                2,
+                7,
+                11,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                7,
+                11,
+                12
+            ],
+            "baris": [
+                52,
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                72,
+                78,
+                79,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 0,
+                "false": 1
+            },
+            "lulus": true
+        },
+        {
+            "id": "P4",
+            "masukan": "Latihan baru tanpa riwayat, 40 kg × 8, 8, 5",
+            "harap": [
+                "tetap",
+                40,
+                6
+            ],
+            "aktual": [
+                "tetap",
+                40,
+                6
+            ],
+            "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit.",
+            "jalur_harap": [
+                1,
+                2,
+                7,
+                8,
+                11,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                7,
+                8,
+                11,
+                12
+            ],
+            "baris": [
+                49,
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                72,
+                78,
+                79,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 1,
+                "false": 0
+            },
+            "lulus": true
+        },
+        {
+            "id": "P5",
+            "masukan": "Bench Press 60 kg × 8, 8, 5",
+            "harap": [
+                "tetap",
+                60,
+                6
+            ],
+            "aktual": [
+                "tetap",
+                60,
+                6
+            ],
+            "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit.",
+            "jalur_harap": [
+                1,
+                2,
+                7,
+                8,
+                9,
+                11,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                7,
+                8,
+                9,
+                11,
+                12
+            ],
+            "baris": [
+                49,
+                52,
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                72,
+                78,
+                79,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 1,
+                "false": 1
+            },
+            "lulus": true
+        },
+        {
+            "id": "P6",
+            "masukan": "Deadlift 110 kg × 4, 3",
+            "harap": [
+                "turun",
+                97.5,
+                4
+            ],
+            "aktual": [
+                "turun",
+                97.5,
+                4
+            ],
+            "alasan": "Dua sesi berturut-turut ada set di bawah 4 repetisi. Beban turun sekitar 10% supaya badan pulih, lalu bangun lagi dari 4 repetisi.",
+            "jalur_harap": [
+                1,
+                2,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "jalur_aktual": [
+                1,
+                2,
+                7,
+                8,
+                9,
+                10,
+                12
+            ],
+            "baris": [
+                49,
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                72,
+                74,
+                75,
+                76,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 2,
+                "false": 0
+            },
+            "lulus": true
+        },
+        {
+            "id": "P7",
+            "masukan": "Bench Press 500 kg × 8, 8, 8",
+            "harap": [
+                "tetap",
+                500,
+                8
+            ],
+            "aktual": [
+                "naik",
+                502.5,
+                6
+            ],
+            "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6.",
+            "jalur_harap": null,
+            "jalur_aktual": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                12
+            ],
+            "baris": [
+                61,
+                63,
+                64,
+                65,
+                66,
+                68,
+                69,
+                70,
+                71,
+                81,
+                82,
+                83,
+                84
+            ],
+            "di_bawah_batas": {
+                "true": 0,
+                "false": 0
+            },
+            "lulus": false
+        }
+    ]
+}

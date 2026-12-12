@@ -9,10 +9,15 @@ Satu aplikasi yang dikembangkan bertahap. Kode tiap versi dikunci dengan tag Git
 | Versi | Kode | Aplikasi online | Sesi chat |
 |---|---|---|---|
 | Tugas: Buat satu fitur utama | [tag `tugas`](https://github.com/imadecash/mighty/tree/tugas) | <https://mighty.infinityfreeapp.com/tugas/> | [sesi-claude-code.md](https://github.com/imadecash/mighty/blob/tugas/chat/sesi-claude-code.md) |
-| UTS: Black-Box Testing dengan Analisis Nilai Batas | [tag `uts`](https://github.com/imadecash/mighty/tree/uts) | <https://mighty.infinityfreeapp.com> | [sesi-uts.md](https://github.com/imadecash/mighty/blob/uts/chat/sesi-uts.md) |
+| UTS: Black-Box Testing dengan Analisis Nilai Batas | [tag `uts`](https://github.com/imadecash/mighty/tree/uts) | <https://mighty.infinityfreeapp.com/uts/> | [sesi-uts.md](https://github.com/imadecash/mighty/blob/uts/chat/sesi-uts.md) |
+| UAS: White-Box Testing dengan Basis Path Testing | [`main`](https://github.com/imadecash/mighty) (tag `uas` setelah dikumpulkan) | <https://mighty.infinityfreeapp.com> | `chat/sesi-uas.md` (menyusul) |
 
 Perubahan UTS: fitur Riwayat sesi dan Kalkulator piring, uji BVA beban per set (`tests/bva-beban.mjs`,
 bukti di [`docs/uts`](docs/uts)), dan perbaikan batas bawah beban 0,5 kg yang ditemukan uji tersebut.
+
+Perubahan UAS: Basis Path Testing fungsi `hitung_sesi_berikutnya()` (`tests/jalur_hitung.php` merekam cabang yang dilewati
+dengan phpdbg, `tests/jalur-ui.mjs` menjalankan jalur lewat antarmuka; bukti di [`docs/uas`](docs/uas)), dan perbaikan
+saran beban yang sebelumnya bisa melewati batas 500 kg.
 
 ## Masalah
 
@@ -58,6 +63,8 @@ Lalu buka <http://127.0.0.1:8000>.
 php tests/progresi_test.php      # logika perhitungan dan piring (tanpa browser)
 node tests/e2e.mjs               # interaksi di Chrome headless; server di atas harus berjalan (Node 22+, Chrome)
 node tests/bva-beban.mjs [url] [folder]   # uji nilai batas beban per set 0,5-500 kg lewat antarmuka, simpan tangkapan layar
+phpdbg -qrr tests/jalur_hitung.php     # uji jalur independen hitung_sesi_berikutnya(), tampilkan simpul CFG yang dilewati
+node tests/jalur-ui.mjs [url] [folder]    # jalankan jalur yang sama lewat antarmuka, simpan tangkapan layar
 ```
 
 ## Aplikasi online

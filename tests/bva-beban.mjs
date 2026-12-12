@@ -14,8 +14,8 @@ const KASUS = [
   { id: 'B1', nilai: 0.25, harap: { diterima: false } },
   { id: 'B2', nilai: 0.5, harap: { diterima: true, beban: '62,5' } },
   { id: 'B3', nilai: 0.75, harap: { diterima: true, beban: '62,5' } },
-  { id: 'B4', nilai: 499.75, harap: { diterima: true, beban: '502,25' } },
-  { id: 'B5', nilai: 500, harap: { diterima: true, beban: '502,5' } },
+  { id: 'B4', nilai: 499.75, harap: { diterima: true, beban: '499,75' } }, // sejak UAS: saran tidak melewati 500 kg
+  { id: 'B5', nilai: 500, harap: { diterima: true, beban: '500' } },
   { id: 'B6', nilai: 500.25, harap: { diterima: false } },
 ];
 

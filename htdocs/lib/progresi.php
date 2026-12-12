@@ -5,6 +5,7 @@ declare(strict_types=1);
 const BATANG_KG = 20.0;
 const PIRING_KG = [25, 20, 15, 10, 5, 2.5, 1.25];
 const LANGKAH_KG = 2.5; // kenaikan terkecil yang bisa dipasang (2 x 1,25 kg)
+const BEBAN_MAKS = 500.0; // batas isian beban; saran juga tidak boleh melewatinya
 
 /**
  * Validasi masukan dari pengguna (batas kepercayaan: semua datang dari browser).
@@ -29,7 +30,7 @@ function validasi_masukan(array $latihan, array $set): array
         $n = $i + 1;
         $beban = $s['beban'] ?? null;
         $rep = $s['rep'] ?? null;
-        if (!is_numeric($beban) || $beban < 0.5 || $beban > 500) {
+        if (!is_numeric($beban) || $beban < 0.5 || $beban > BEBAN_MAKS) {
             $galat["set.$i.beban"] = "Isi beban set $n antara 0,5 dan 500 kg.";
         }
         if ($rep === null || $rep === '') {
@@ -67,8 +68,14 @@ function hitung_sesi_berikutnya(array $latihan, array $set, array $sesiLalu = []
 
     if (min($reps) >= $maks) {
         $naik = $latihan['kelompok'] === 'bawah' ? 5.0 : 2.5;
-        $hasil = ['aksi' => 'naik', 'beban' => $beban + $naik, 'rep_target' => $min,
-            'alasan' => sprintf('Semua set mencapai %d repetisi, batas atas target. Beban naik %s kg dan repetisi kembali ke %d.', $maks, format_kg($naik), $min)];
+        if ($beban + $naik > BEBAN_MAKS) {
+            // Perbaikan UAS: saran tidak boleh melewati batas isian, karena saran itu harus bisa dicatat di sesi berikutnya.
+            $hasil = ['aksi' => 'tetap', 'beban' => $beban, 'rep_target' => $maks,
+                'alasan' => sprintf('Semua set mencapai %d repetisi, tetapi kenaikan %s kg akan melewati batas %s kg. Beban tetap.', $maks, format_kg($naik), format_kg(BEBAN_MAKS))];
+        } else {
+            $hasil = ['aksi' => 'naik', 'beban' => $beban + $naik, 'rep_target' => $min,
+                'alasan' => sprintf('Semua set mencapai %d repetisi, batas atas target. Beban naik %s kg dan repetisi kembali ke %d.', $maks, format_kg($naik), $min)];
+        }
     } elseif (di_bawah_batas($set, $min) && $sesiLalu !== [] && di_bawah_batas($sesiLalu, $min)) {
         // ponytail: dibulatkan ke bawah ke kelipatan 2,5 kg agar bisa dipasang dengan piring standar.
         $baru = max(BATANG_KG, floor($beban * 0.9 / LANGKAH_KG) * LANGKAH_KG);
@@ -102,7 +109,7 @@ function susunan_piring(float $total): array
 /** Kalkulator piring: total beban dari batang kosong (20 kg) sampai 500 kg. Null = valid. */
 function validasi_total(mixed $total): ?string
 {
-    return is_numeric($total) && $total >= BATANG_KG && $total <= 500 ? null : 'Isi total beban antara 20 dan 500 kg. 20 kg berarti batang kosong.';
+    return is_numeric($total) && $total >= BATANG_KG && $total <= BEBAN_MAKS ? null : 'Isi total beban antara 20 dan 500 kg. 20 kg berarti batang kosong.';
 }
 
 function format_kg(float $kg): string

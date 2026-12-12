@@ -1,0 +1,232 @@
+{
+ "url": "https://mighty.infinityfreeapp.com/",
+ "hasil": [
+  {
+   "id": "P1",
+   "latihan": "squat",
+   "set": [
+    [
+     90,
+     8
+    ],
+    [
+     90,
+     8
+    ],
+    [
+     90,
+     8
+    ]
+   ],
+   "harap": [
+    "naik",
+    "95",
+    6
+   ],
+   "aktual": {
+    "aksi": "naik",
+    "beban": "95",
+    "target": 6,
+    "tren": "Naik 5 kg, 3 set mulai dari 6 repetisi",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "P1.png",
+   "waktu": "2026-12-12T16:39:45.129Z"
+  },
+  {
+   "id": "P2",
+   "latihan": "bench",
+   "set": [
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     8
+    ]
+   ],
+   "harap": [
+    "naik",
+    "62,5",
+    6
+   ],
+   "aktual": {
+    "aksi": "naik",
+    "beban": "62,5",
+    "target": 6,
+    "tren": "Naik 2,5 kg, 3 set mulai dari 6 repetisi",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": true,
+   "bukti": "P2.png",
+   "waktu": "2026-12-12T16:39:46.441Z"
+  },
+  {
+   "id": "P3",
+   "latihan": "bench",
+   "set": [
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     7
+    ]
+   ],
+   "harap": [
+    "tetap",
+    "60",
+    8
+   ],
+   "aktual": {
+    "aksi": "tetap",
+    "beban": "60",
+    "target": 8,
+    "tren": "Beban tetap, 3 set mulai dari 8 repetisi",
+    "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit."
+   },
+   "lulus": true,
+   "bukti": "P3.png",
+   "waktu": "2026-12-12T16:39:47.319Z"
+  },
+  {
+   "id": "P4",
+   "latihan": "baru",
+   "set": [
+    [
+     40,
+     8
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     40,
+     5
+    ]
+   ],
+   "harap": [
+    "tetap",
+    "40",
+    6
+   ],
+   "aktual": {
+    "aksi": "tetap",
+    "beban": "40",
+    "target": 6,
+    "tren": "Beban tetap, 3 set mulai dari 6 repetisi",
+    "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit."
+   },
+   "lulus": true,
+   "bukti": "P4.png",
+   "waktu": "2026-12-12T16:39:48.511Z"
+  },
+  {
+   "id": "P5",
+   "latihan": "bench",
+   "set": [
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     8
+    ],
+    [
+     60,
+     5
+    ]
+   ],
+   "harap": [
+    "tetap",
+    "60",
+    6
+   ],
+   "aktual": {
+    "aksi": "tetap",
+    "beban": "60",
+    "target": 6,
+    "tren": "Beban tetap, 3 set mulai dari 6 repetisi",
+    "alasan": "Belum semua set mencapai 8 repetisi. Beban tetap, coba tambah satu repetisi di set yang paling sedikit."
+   },
+   "lulus": true,
+   "bukti": "P5.png",
+   "waktu": "2026-12-12T16:39:49.486Z"
+  },
+  {
+   "id": "P6",
+   "latihan": "deadlift",
+   "set": [
+    [
+     110,
+     4
+    ],
+    [
+     110,
+     3
+    ]
+   ],
+   "harap": [
+    "turun",
+    "97,5",
+    4
+   ],
+   "aktual": {
+    "aksi": "turun",
+    "beban": "97,5",
+    "target": 4,
+    "tren": "Turun 12,5 kg, 2 set mulai dari 4 repetisi",
+    "alasan": "Dua sesi berturut-turut ada set di bawah 4 repetisi. Beban turun sekitar 10% supaya badan pulih, lalu bangun lagi dari 4 repetisi."
+   },
+   "lulus": true,
+   "bukti": "P6.png",
+   "waktu": "2026-12-12T16:39:51.245Z"
+  },
+  {
+   "id": "P7",
+   "latihan": "bench",
+   "set": [
+    [
+     500,
+     8
+    ],
+    [
+     500,
+     8
+    ],
+    [
+     500,
+     8
+    ]
+   ],
+   "harap": [
+    "tetap",
+    "500",
+    8
+   ],
+   "aktual": {
+    "aksi": "naik",
+    "beban": "502,5",
+    "target": 6,
+    "tren": "Naik 2,5 kg, 3 set mulai dari 6 repetisi",
+    "alasan": "Semua set mencapai 8 repetisi, batas atas target. Beban naik 2,5 kg dan repetisi kembali ke 6."
+   },
+   "lulus": false,
+   "bukti": "P7.png",
+   "waktu": "2026-12-12T16:39:52.465Z"
+  }
+ ]
+}

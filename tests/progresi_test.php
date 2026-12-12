@@ -15,6 +15,12 @@ assert($h['aksi'] === 'naik' && $h['beban'] === 62.5 && $h['rep_target'] === 6);
 assert($h['piring']['per_sisi'] === [20, 1.25]);
 assert(hitung_sesi_berikutnya($bawah, $set(90, 8, 8, 8))['beban'] === 95.0);
 
+// Batas 500 kg (UAS): kenaikan yang melewati batas isian tidak diberikan, beban tetap
+$h = hitung_sesi_berikutnya($atas, $set(500, 8, 8, 8));
+assert($h['aksi'] === 'tetap' && $h['beban'] === 500.0 && $h['rep_target'] === 8);
+assert(hitung_sesi_berikutnya($atas, $set(497.5, 8, 8, 8))['beban'] === 500.0); // tepat 500 masih naik
+assert(hitung_sesi_berikutnya($bawah, $set(497.5, 8, 8, 8))['aksi'] === 'tetap');
+
 // Tetap: belum semua set di batas atas
 $h = hitung_sesi_berikutnya($atas, $set(60, 8, 8, 7));
 assert($h['aksi'] === 'tetap' && $h['beban'] === 60.0 && $h['rep_target'] === 8);
